@@ -25,7 +25,7 @@ This documentation covers the WinUI 3 platform.
 
 The following software is required before you install and use the CLI:
 
-* A Windows development environment with the [.NET SDK](https://dotnet.microsoft.com/download) installed. WinUI 3 projects use the Windows App SDK, and building and launching the generated apps require Windows.
+* A Windows development environment with the [.NET SDK](https://dotnet.microsoft.com/en-us/download) installed. WinUI 3 projects use the Windows App SDK, and building and launching the generated apps require Windows.
 * An internet connection so package operations can reach [nuget.org](https://www.nuget.org).
 * A Syncfusion<sup>®</sup> account to activate licenses. Sign in is performed through the browser during license activation.
 
@@ -126,5 +126,5 @@ Complete direct commands remain usable without opening the menu. `--no-interacti
 * [Syncfusion WinUI controls](https://www.syncfusion.com/winui-controls)
 * [Syncfusion WinUI help documentation](https://help.syncfusion.com/winui/overview)
 * [System requirements for WinUI](https://help.syncfusion.com/winui/system-requirements)
-* [Windows App SDK unpackaged deployment](https://learn.microsoft.com/windows/apps/windows-app-sdk/deploy-unpackaged-apps)
+* [Windows App SDK unpackaged deployment](https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/deploy-unpackaged-apps)
 * [Syncfusion<sup>®</sup> licensing overview](https://help.syncfusion.com/common/essential-studio/licensing/overview)

@@ -155,4 +155,4 @@ No. Setup writes the client configuration and installs the required tool, but do
 * [AI skills installation](/winui/dotnet-cli/install-skills)
 * [License activation](/winui/dotnet-cli/licensing)
 * [Syncfusion WinUI MCP server](/winui/mcp)
-* [MCP getting started](https://modelcontextprotocol.io/docs/getting-started/intro)
+* [MCP getting started](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro)
