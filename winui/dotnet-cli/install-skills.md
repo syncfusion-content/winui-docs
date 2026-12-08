@@ -81,5 +81,6 @@ No. Skills installation requires no Syncfusion<sup>®</sup> account, API key, or
 ## See also
 
 * [MCP configuration](/winui/dotnet-cli/configure-mcp)
+* [License activation](/winui/dotnet-cli/licensing)
 * [Syncfusion<sup>®</sup> WinUI Agent Skills](/winui/skills)
 * [WinUI component skills repository](https://github.com/syncfusion/winui-ui-components-skills)

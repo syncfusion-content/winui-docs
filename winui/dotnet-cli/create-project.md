@@ -19,7 +19,7 @@ Run `sfdotnet new`, or select **Create a new project** from the main menu. The W
 
     ![Framework selection in the Syncfusion .NET CLI](images/cli-create-new-project.png)
 
-2. **Framework:** Select the .NET version: .NET 11 (`net11.0`), the default, or .NET 10 (`net10.0`).
+2. **Framework:** Select the .NET version: .NET 10 (`net10.0`), the default, or .NET 11 (`net11.0`).
 
 3. **Location and name:** Enter the parent directory and the project name. The suggested location is `%USERPROFILE%\source\repos`, and the suggested name is `SyncfusionWinUIApp`. The first available numeric suffix is used when the destination name collides.
 
@@ -107,7 +107,7 @@ Native XAML compilation and runtime checks require Windows. Restore can run on o
 | --- | --- |
 | `-n`, `--name` | Project name. Required when prompting is unavailable |
 | `-p`, `--path` | Parent directory. Defaults to `%USERPROFILE%\source\repos` |
-| `-t`, `--target-framework` | The .NET target framework: `net11.0` (default) or `net10.0` |
+| `-t`, `--target-framework` | The .NET target framework: `net10.0` (default) or `net11.0` |
 | `--control` | One or more control IDs, or `empty`. Omit to create an empty project |
 | `--post-action` | Post-create action: `generate` or `build`. Defaults to `build` for direct commands |
 | `--dry-run` | Preview the action without making changes |
