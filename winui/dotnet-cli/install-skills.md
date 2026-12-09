@@ -50,7 +50,7 @@ sfdotnet skills install winui --agent cursor claude-code --all --yes
 {% endtabs %}
 
 * Use `--list` to list the exact skill names available in the repository without installing anything.
-* Use `--agent` with one or more agent IDs: `github-copilot`, `cursor`, `codestudio`, or `claude-code`.
+* Use `--agent` with one or more agent IDs: `github-copilot`, `cursor`, `code-studio`, or `claude-code`.
 * Use `--skill` with one or more exact skill names, or `--all` to install all skills for the selected agents. `--all` does not mean all agents.
 * No Interactive installation requires `--agent`, `--skill` (or `--all`), and `--yes`. The scope defaults to project-local; add `--global` explicitly to install skills in the user's global agent directories.
 * Skills are copied into the agent's skills location, so no symlink privileges are required.
@@ -62,7 +62,7 @@ N> `completed` means the Skills CLI exited successfully, not that an AI agent ha
 | Option | Description |
 | --- | --- |
 | `<platform>` | The platform: `winui` for WinUI 3 |
-| `--agent` | One or more agent IDs: `github-copilot`, `cursor`, `codestudio`, or `claude-code` |
+| `--agent` | One or more agent IDs: `github-copilot`, `cursor`, `code-studio`, or `claude-code` |
 | `--skill` | One or more exact skill names. Discover names with `--list` |
 | `--all` | Install all skills for the selected agents, not all agents |
 | `--global` | Install skills in the user's global agent directories |
