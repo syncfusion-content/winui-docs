@@ -33,8 +33,7 @@ Assign a collection of strings to `PromptSuggestions`. If the collection impleme
     xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
 
     <Grid>
-        <syncfusion:SfAIAssistView x:Name="chat"
-                                   PromptRequest="Chat_PromptRequest" />
+        <syncfusion:SfAIAssistView x:Name="chat" PromptRequest="Chat_PromptRequest" />
     </Grid>
 </Window>
 
