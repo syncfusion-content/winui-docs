@@ -27,7 +27,7 @@ Set `ShowSkillsConnectors` to `True`, and bind the `Connectors` and `Skills` col
 {% highlight xaml tabtitle="MainWindow.xaml" %}
 
 <Window
-    x:Class="GettingStarted.MainWindow"
+    x:Class="SkillsAndConnectors.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
@@ -201,3 +201,5 @@ The control does not call a service. In `Chat_PromptRequest`, read `IsEnabled` o
 | `ToolsSummary` | Short text that tells which tools the skill uses. |
 
 To show skills and connectors together with the conversation list, also set `Conversations` and `ShowNavigationView`. See [History](https://help.syncfusion.com/winui/ai-assistview/history).
+
+![Skills And Connectors in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_skillsandconnectors.png)

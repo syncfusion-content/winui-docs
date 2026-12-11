@@ -24,7 +24,7 @@ Set `ShowReasoning` to `True` to show the reasoning block and the reasoning opti
 {% highlight xaml tabtitle="MainWindow.xaml" %}
 
 <Window
-    x:Class="GettingStarted.MainWindow"
+    x:Class="Reasoning.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
@@ -161,3 +161,5 @@ The `PromptRequest` event reports the effort that the user chose in `e.Reasoning
 ## Stop
 
 Cancel the token in the `StopResponding` handler. See [Stop Responding](https://help.syncfusion.com/winui/ai-assistview/stop-responding).
+
+![Reasoning in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_reasoning.png)
