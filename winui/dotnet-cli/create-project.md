@@ -19,7 +19,7 @@ Run `sfdotnet new`, or select **Create a new project** from the main menu. The W
 
     ![Framework selection in the Syncfusion .NET CLI](images/cli-create-new-project.png)
 
-2. **Framework:** Select the .NET version: .NET 10 (`net10.0`), the default, or .NET 9 (`net9.0`).
+2. **Framework:** Select the .NET version: .NET 10 (`net10.0`), the default, or .NET 11 (`net11.0`).
 
 3. **Location and name:** Enter the parent directory and the project name. The suggested location is `%USERPROFILE%\source\repos`, and the suggested name is `SyncfusionWinUIApp`. The first available numeric suffix is used when the destination name collides.
 
@@ -79,7 +79,7 @@ To select the .NET version and generate sources without restoring or building:
 {% tabs %}
 {% highlight bash tabtitle="Bash" %}
 
-sfdotnet new winui --name MyApp --target-framework net10.0 --control empty --post-action generate --no-interactive
+sfdotnet new winui --name MyApp --target-framework net11.0 --control empty --post-action generate --no-interactive
 
 {% endhighlight %}
 {% endtabs %}
@@ -107,7 +107,7 @@ Native XAML compilation and runtime checks require Windows. Restore can run on o
 | --- | --- |
 | `-n`, `--name` | Project name. Required when prompting is unavailable |
 | `-p`, `--path` | Parent directory. Defaults to `%USERPROFILE%\source\repos` |
-| `-t`, `--target-framework` | The .NET target framework: `net10.0` (default) or `net9.0` |
+| `-t`, `--target-framework` | The .NET target framework: `net10.0` (default) or `net11.0` |
 | `--control` | One or more control IDs, or `empty`. Omit to create an empty project |
 | `--post-action` | Post-create action: `generate` or `build`. Defaults to `build` for direct commands |
 | `--dry-run` | Preview the action without making changes |
@@ -123,7 +123,7 @@ N> `--post-action build` conflicts with `--no-build`. Neither `--force` nor conf
 
 **Which .NET versions are supported for WinUI?**
 
-.NET 10 (`net10.0`) and .NET 9 (`net9.0`). C# is the supported language, and projects use the native WinUI theme.
+.NET 11 (`net11.0`) and .NET 10 (`net10.0`). C# is the supported language, and projects use the native WinUI theme.
 
 **Can I build a WinUI project on macOS or Linux?**
 
@@ -136,6 +136,7 @@ Both controls are provided by `Syncfusion.Grid.WinUI`. Use the control alias (`d
 ## See also
 
 * [Manage packages in an existing project](/winui/dotnet-cli/manage-packages)
+* [License activation](/winui/dotnet-cli/licensing)
 * [MCP configuration](/winui/dotnet-cli/configure-mcp)
 * [AI skills installation](/winui/dotnet-cli/install-skills)
-* [Windows App SDK unpackaged deployment](https://learn.microsoft.com/windows/apps/windows-app-sdk/deploy-unpackaged-apps)
+* [Windows App SDK unpackaged deployment](https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/deploy-unpackaged-apps)
