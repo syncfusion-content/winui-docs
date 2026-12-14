@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Citations in WinUI Markdown Viewer | Syncfusion®
-description: Learn how to add citations, display source previews, show cited sources, handle citation clicks, and customize citations in the Syncfusion® WinUI Markdown Viewer control.
+description: Learn how to add citations, preview sources, handle clicks, and customize citation styles in the Syncfusion® WinUI Markdown Viewer.
 platform: WinUI
 control: Markdown Viewer
 documentation: ug
@@ -228,4 +228,4 @@ The `MarkdownCitationWarningCode` enumeration provides the following warning typ
 - `InvalidUrl` - Indicates that a citation contains an invalid or unsupported URL.
 - `LaunchFailed` - Indicates that the citation URL could not be opened.
 
-Only absolute HTTP, HTTPS, and mailto URLs without credentials are supported for default navigation.
+Only absolute HTTP and HTTPS URLs and email links without credentials are supported for default navigation.
