@@ -36,7 +36,7 @@ The following sample runs without an AI service. It turns on dictation and read 
 {% highlight xaml tabtitle="MainWindow.xaml" %}
 
 <Window
-    x:Class="GettingStarted.MainWindow"
+    x:Class="VoiceMode.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:GettingStarted"
@@ -113,7 +113,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 
-namespace GettingStarted
+namespace VoiceMode
 {
     // The microphone button (speech input) shows in the composer, and each response gets a read-aloud action
     // (speech output). Allow microphone access when Windows asks.
@@ -130,6 +130,7 @@ namespace GettingStarted
             user = (Author)root.Resources["User"];
             bot = (Author)root.Resources["Bot"];
             ((ReplySelector)root.Resources["ReplySelector"]).Chat = chat;
+            chat.SpeechSynthesizer = new WindowsMediaSpeechSynthesizerAdapter();
 
             messages.Add(Ask("Give me three tips for a good presentation.", 2));
             messages.Add(Answer("Three tips:\n\n1. **Start with the point.** Say what you want the audience to take away.\n2. **Use fewer slides.** One idea per slide.\n3. **Practice out loud.** It shows you where you stumble.", 1));
@@ -213,7 +214,7 @@ The following sample turns on voice mode and the speaker button. It opens voice 
 {% highlight xaml tabtitle="MainWindow.xaml" %}
 
 <Window
-    x:Class="GettingStarted.MainWindow"
+    x:Class="VoiceMode.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:GettingStarted"
@@ -290,7 +291,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 
-namespace GettingStarted
+namespace VoiceMode
 {
     // The voice button is enabled. The sample enters voice mode after the window opens
     // so the voice view is on screen. Allow microphone access when Windows asks.

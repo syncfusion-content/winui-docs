@@ -24,7 +24,7 @@ Create a WinUI app and install the Syncfusion.Chat.WinUI NuGet package, as descr
 {% highlight xaml tabtitle="MainWindow.xaml" %}
 
 <Window
-    x:Class="GettingStarted.MainWindow"
+    x:Class="ToolsCall.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:GettingStarted"
@@ -101,7 +101,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 
-namespace GettingStarted
+namespace ToolsCall
 {
     // Type "Remind me tomorrow at 9:00 to call the dentist." and send it. The assistant then
     // checks the calendar (a read-only tool that finishes by itself) and asks for approval to create the reminder

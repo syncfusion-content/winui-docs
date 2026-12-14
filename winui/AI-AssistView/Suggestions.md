@@ -136,7 +136,7 @@ Assign a collection of strings to `PromptSuggestions`. If the collection impleme
 {% highlight xaml tabtitle="MainWindow.xaml" %}
 
 <Window
-    x:Class="GettingStarted.MainWindow"
+    x:Class="PromptSuggestions.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
