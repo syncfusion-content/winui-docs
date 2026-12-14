@@ -433,7 +433,7 @@ You can also change the mode from code with `SelectAgentMode(idOrName)`.
 |----------|---------|
 | `ReasoningActivity` | The reasoning text of the agent. |
 | `StepActivity` | One step of the plan, with a `Label`, a `Status` and an optional detail. Use `UpdateStep` on the response to change it. |
-| `ToolCallActivity` | A tool call. See [Tools Call](https://help.syncfusion.com/winui/ai-assistview/tools-call). |
+| `ToolCallActivity` | A tool call. |
 | `ActionActivity` | An action that needs the user's permission. |
 | `CheckpointActivity` | A named point that the user can restore. |
 

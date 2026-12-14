@@ -206,7 +206,7 @@ Run the app and select a suggestion, or type a question. The reasoning summary a
 
 ### Stream chunks from an AI service
 
-Most AI services return the answer in pieces. In the sample, the `Chunks` method stands for such a service. Replace it with the stream of your own service, and return each piece as an `AIResponseChunk` of the kind `Reasoning` or `Text`. See [Reasoning](https://help.syncfusion.com/winui/ai-assistview/reasoning) for more about the reasoning block.
+Most AI services return the answer in pieces. In the sample, the `Chunks` method stands for such a service. Replace it with the stream of your own service, and return each piece as an `AIResponseChunk` of the kind `Reasoning` or `Text`.
 
 ![Streaming response in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_streaming_response.png)
 
