@@ -285,4 +285,4 @@ Set `AllowToolArgumentEditing` to `True` to let the user edit the arguments on t
 | `ToolApprovalResolved` | The user, your code or a policy answers a call. `Cause` is `User`, `Programmatic`, `AlwaysAllowed` or `Policy`. |
 | `ToolExecutionChanged` | The status of a call changes. |
 
-![Tools Call in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_toolscall.png)
+![Tools Call in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_tools_call.png)

@@ -208,6 +208,8 @@ Run the app and select a suggestion, or type a question. The reasoning summary a
 
 Most AI services return the answer in pieces. In the sample, the `Chunks` method stands for such a service. Replace it with the stream of your own service, and return each piece as an `AIResponseChunk` of the kind `Reasoning` or `Text`. See [Reasoning](https://help.syncfusion.com/winui/ai-assistview/reasoning) for more about the reasoning block.
 
+![Streaming response in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_streaming_response.png)
+
 ## Markdown Rendering
 
 The AI AssistView shows the text of a response as Markdown. You set no property for this. Your AI service only has to return the right Markdown, and the control draws it.
@@ -277,4 +279,4 @@ private const string SystemPrompt =
 
 {% endtabs %}
 
-![Math and Diagrams in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_mathanddiagrams.png)
+![Math and Diagrams in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_math_equations.png)

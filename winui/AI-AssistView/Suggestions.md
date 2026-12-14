@@ -116,9 +116,9 @@ By using the [Suggestions](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xa
 
 ![Suggestion feature in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_suggestions.png)
 
-## Prompt suggestions
+## Prompt Suggestions
 
-Prompt suggestions are starter prompts that appear below the input box when the conversation is empty. They help the user begin without typing. They are different from the `Suggestions` property, which shows follow-up replies after a response.
+Prompt Suggestions are starter prompts that appear below the input box when the conversation is empty. They help the user begin without typing. They are different from the `Suggestions` property, which shows follow-up replies after a response.
 
 * The prompts appear only while `Messages` has no items. After the first message, they are hidden and the `Suggestions` row takes over.
 * When the user selects a prompt, the control sends it at once. It raises `PromptRequest` with the prompt text, as if the user had typed it.
@@ -127,7 +127,7 @@ Prompt suggestions are starter prompts that appear below the input box when the 
 
 Create a WinUI app and install the Syncfusion.Chat.WinUI NuGet package, as described in [Getting Started](https://help.syncfusion.com/winui/ai-assistview/getting-started). The following sample runs without an AI service. Replace the scripted reply in `Chat_PromptRequest` with a call to your own service.
 
-### Show prompt suggestions
+### Show Prompt Suggestions
 
 Assign a collection of strings to `PromptSuggestions`. If the collection implements `INotifyCollectionChanged`, such as `ObservableCollection<string>`, the prompts update when you add or remove items.
 
@@ -203,4 +203,4 @@ namespace PromptSuggestions
 
 {% endtabs %}
 
-![Prompt Suggestions in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_promptsuggestions.png)
+![Prompt Suggestions in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_prompt_suggestions.png)

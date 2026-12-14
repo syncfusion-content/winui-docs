@@ -202,4 +202,4 @@ The control does not call a service. In `Chat_PromptRequest`, read `IsEnabled` o
 
 To show skills and connectors together with the conversation list, also set `Conversations` and `ShowNavigationView`. See [History](https://help.syncfusion.com/winui/ai-assistview/history).
 
-![Skills And Connectors in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_skillsandconnectors.png)
+![Skills And Connectors in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_skills_and_connectors.png)

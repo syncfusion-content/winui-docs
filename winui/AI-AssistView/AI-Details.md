@@ -205,7 +205,7 @@ Call `Reset()` to set every count back to 0 for a new conversation. The model na
 | `ContextUsageWarningThreshold` | Percentage of the window at which the indicator shows the warning level. |
 | `ContextUsageCriticalThreshold` | Percentage of the window at which the indicator shows the critical level. |
 
-![Context Usage Indicator in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_contextusageindicator.png)
+![Context Usage Indicator in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_context_usage_indicator.png)
 
 ## Model Selector
 
@@ -546,4 +546,4 @@ Every value is optional. A value that is `null` is shown as a dash, and a report
 
 The `ResponseDetailsOpened` event is raised when the user opens the popup. `e.Metrics` returns the metrics of that response.
 
-![Response Details in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_responsedetails.png)
+![Response Details in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_response_details.png)

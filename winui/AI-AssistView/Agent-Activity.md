@@ -1,11 +1,156 @@
-﻿---
+---
 layout: post
-title: Agent Activity in WinUI AI AssistView | Syncfusion®
-description: Learn how to show agent activity, agent modes, plans, tool calls and approvals in the Syncfusion® WinUI AI AssistView (SfAIAssistView) control.
+title: Agent Selector and Agent Activity in WinUI AI AssistView | Syncfusion®
+description: Learn how to show agent activity, agent modes, agent selector, plans, tool calls and approvals in the Syncfusion® WinUI AI AssistView (SfAIAssistView) control.
 platform: WinUI
 control: AI AssistView
 documentation: ug
 ---
+
+# Agent Selector
+
+The agent Selector lets the user choose which AI agent handles the next prompt. It appears in the composer and allows users to switch between agents designed for different tasks, such as coding, writing, and research.
+
+Each agent can have its own name, description, and availability. The selected agent determines which AI service or agent configuration processes the user's request.
+
+### Before you start
+
+Create a WinUI app and install the Syncfusion.Chat.WinUI NuGet package, as described in [Getting Started](https://help.syncfusion.com/winui/ai-assistview/getting-started). The following sample runs without an AI service. Replace the scripted reply with a call to your own service and pass the selected agent's identifier with the request.
+
+### Show the Agent Selector
+
+1. Create a collection of agent items and assign it to the agent collection property.
+2. Set the selected agent to the agent that should be used first.
+3. Enable the agent selector in the composer.
+4. Handle the agent selection change event, if needed, to respond when the user selects another agent.
+
+{% tabs %}
+
+{% highlight xaml tabtitle="MainWindow.xaml" %}
+
+<Window
+    x:Class="AgentSelector.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
+ 
+    <Grid Background="#F3F3F3" RequestedTheme="Light">
+ 
+        <syncfusion:SfAIAssistView
+            x:Name="chat"
+            Margin="24"
+            MaxWidth="1100"
+            Background="#F3F3F3"
+            ShowAgentSelector="True"
+            PromptRequest="Chat_PromptRequest" />
+ 
+    </Grid>
+</Window>
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="MainWindow.xaml.cs" %}
+
+using Microsoft.UI.Xaml;
+using Syncfusion.UI.Xaml.Chat;
+using System;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace AgentSelector
+{
+    public sealed partial class MainWindow : Window
+    {
+        private readonly ObservableCollection<object> messages = new ObservableCollection<object>();
+ 
+        private readonly Author user = new Author { Name = "John" };
+        private readonly Author bot = new Author { Name = "Bot" };
+ 
+        public MainWindow()
+        {
+            this.InitializeComponent();
+ 
+            // Create the built-in agent modes.
+            var modes = new ObservableCollection<AssistAgentMode>(
+                AssistAgentMode.CreateBuiltInModes());
+ 
+            // Add sample conversation messages.
+            messages.Add(Ask(
+                "Help me plan a three-day trip to Lisbon.", 2));
+ 
+            messages.Add(Answer(
+                "Here is a simple outline:\n\n" +
+                "- **Day 1**: Alfama, the castle, and an evening fado show.\n" +
+                "- **Day 2**: Belem tower, the monastery, and the pastry shop.\n" +
+                "- **Day 3**: A day trip to Sintra.\n\n" +
+                "Want me to add restaurants and travel times?", 1));
+ 
+            // Configure the AI AssistView.
+            chat.CurrentUser = user;
+            chat.Messages = messages;
+ 
+            // Configure the agent selector.
+            chat.AgentModes = modes;
+ 
+            // Select the Plan agent by default.
+            chat.SelectedAgentMode =
+                modes.FirstOrDefault(m => m.Id == "plan")
+                ?? modes.FirstOrDefault();
+        }
+ 
+        private async void Chat_PromptRequest(object sender,PromptRequestEventArgs e)
+        {
+            e.Handled = true;
+ 
+            if (e.InputMessage is not ITextMessage message || string.IsNullOrWhiteSpace(message.Text))
+                return;
+ 
+            // Add the user message.
+            messages.Add(Ask(message.Text));
+ 
+            // Simulate an AI response.
+            chat.ShowTypingIndicator = true;
+ 
+            await Task.Delay(400);
+ 
+            chat.ShowTypingIndicator = false;
+ 
+            messages.Add(Answer(
+                "This sample uses scripted answers. " +
+                "Connect your AI service to generate responses " +
+                "based on the selected agent mode."));
+        }
+ 
+        private TextMessage Ask(string text, int minutesAgo = 0)
+        {
+            return new TextMessage
+            {
+                Author = user,
+                DateTime = DateTime.Now.AddMinutes(-minutesAgo),
+                Text = text
+            };
+        }
+ 
+        private TextMessage Answer(string text, int minutesAgo = 0)
+        {
+            return new TextMessage
+            {
+                Author = bot,
+                DateTime = DateTime.Now.AddMinutes(-minutesAgo),
+                Text = text
+            };
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% endtabs %}
+
+Run the app and select the agent button in the input box. The list shows the available built-in agent modes. The Plan agent is selected by default. Select another agent to change the active mode for subsequent prompts.
+
+![Agent selector in WinUI AI AssistView control](aiassistview_images/winui-aiassistview-agent-selector.webp)
 
 # Agent Activity in WinUI AI AssistView
 
@@ -253,6 +398,8 @@ namespace AgentActivity
 
 {% endtabs %}
 
+![Agent Activity in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_agent_activity.png)
+
 Run the app, type `Research how solar panels work.` and send it. The response shows the reasoning, a plan with three steps, and a search tool and a page-read tool that run inside the steps. Then the answer streams in.
 
 ## Display mode
@@ -307,5 +454,3 @@ You can also change the mode from code with `SelectAgentMode(idOrName)`.
 | `ActionRequested` | A plan or an action waits for the user. |
 | `ActionResolved` | The user answers a plan or an action, or restores a checkpoint. |
 | `ExecutionCompleted` | The run ends. |
-
-![Agent Activity in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_agentactivity.png)

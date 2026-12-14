@@ -358,7 +358,7 @@ namespace VoiceMode
 
 Run the app. Allow the microphone access when Windows asks. The voice view shows **Listening** and the hint to talk naturally and pause to send.
 
-![Voice mode in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_voice_interaction.webp)
+![Voice mode in WinUI AI AssistView control](aiassistview_images/winui-aiassistview-voice-interaction.webp)
 
 | Member | Description |
 |--------|-------------|
