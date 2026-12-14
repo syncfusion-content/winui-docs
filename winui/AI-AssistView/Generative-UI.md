@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Generative UI in WinUI AI AssistView | Syncfusion®
 description: Learn how to let the assistant answer with forms and views built from built-in components in the Syncfusion® WinUI AI AssistView (SfAIAssistView) control.

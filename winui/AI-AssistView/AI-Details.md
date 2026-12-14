@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: AI Details in WinUI AI AssistView | SyncfusionÂ®
 description: Learn how to show the context usage, choose the AI model and see the details of each response in the SyncfusionÂ® WinUI AI AssistView (SfAIAssistView) control.

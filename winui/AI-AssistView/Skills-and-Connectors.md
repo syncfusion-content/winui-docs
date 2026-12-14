@@ -1,7 +1,7 @@
-﻿---
+---
 layout: post
 title: Skills and Connectors in WinUI AI AssistView | Syncfusion®
-description: Learn how to add connectors that give the assistant tools, and skills that act as reusable commands, in the Syncfusion® WinUI AI AssistView (SfAIAssistView) control.
+description: Learn how to add connectors that give the assistant tools, and skills that act as reusable commands, in the Syncfusion® WinUI AI AssistView control.
 platform: WinUI
 control: AI AssistView
 documentation: ug

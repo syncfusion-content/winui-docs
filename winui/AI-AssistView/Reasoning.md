@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Reasoning in WinUI AI AssistView | Syncfusion®
 description: Learn how to show the model's reasoning and set the reasoning effort in the Syncfusion® WinUI AI AssistView (SfAIAssistView) control.

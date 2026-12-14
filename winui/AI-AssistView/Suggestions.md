@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Suggestions in WinUI AI AssistView | Syncfusion®
 description: The suggestions feature in WinUI AI AssistView displays AI-driven recommendations, helping users quickly interact with and refine their prompts.
