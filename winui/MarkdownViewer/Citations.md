@@ -87,7 +87,7 @@ namespace CitationDemo
 {% endhighlight %}
 {% endtabs %}
 
-![Citation support in WinUI Markdown Viewer](images/markdown-viewer-citation.webp)
+![Citation support in WinUI Markdown Viewer](Images/WinUI-markdown-viewer-citation.WEBP)
 
 ## Citation preview
 
@@ -129,7 +129,15 @@ markdownViewer.ShowCitationSources = true;
 
 ## Handling citation clicks
 
-The `CitationClicked` event is raised when users activate a citation marker or an entry in the citation sources list. The event arguments provide the citation URL and indicate whether the citation was activated from the preview title.
+The `CitationClicked` event is raised when users activate a citation marker or an entry in the citation sources list.
+
+The `MarkdownCitationClickedEventArgs` class exposes the following properties:
+
+- `Citation`: Gets the citation associated with the activated marker.
+- `Number`: Gets the display number of the citation.
+- `Url`: Gets the URL of the citation.
+- `FromPreviewTitle`: Indicates whether the citation was activated from the preview title.
+- `Cancel`: Gets or sets a value indicating whether to cancel the default navigation behavior.
 
 {% tabs %}
 {% highlight xaml %}
@@ -142,7 +150,10 @@ The `CitationClicked` event is raised when users activate a citation marker or a
 
 private void MarkdownViewer_CitationClicked(object sender, MarkdownCitationClickedEventArgs e)
 {
-    System.Diagnostics.Debug.WriteLine($"Citation: {e.Citation?.Title}, Number: {e.Number}");
+    System.Diagnostics.Debug.WriteLine($"Citation: {e.Citation?.Title}");
+    System.Diagnostics.Debug.WriteLine($"Number: {e.Number}");
+    System.Diagnostics.Debug.WriteLine($"URL: {e.Url}");
+    System.Diagnostics.Debug.WriteLine($"From Preview Title: {e.FromPreviewTitle}");
 
     // e.Cancel = true; // Uncomment to prevent default navigation.
 }
@@ -192,18 +203,17 @@ markdownViewer.Settings = new MarkdownStyleSettings
 {% endhighlight %}
 {% endtabs %}
 
-![Citation customization in WinUI Markdown Viewer](images/markdown-viewer-citation-customization.webp)
+![Citation customization in WinUI Markdown Viewer](Images/WinUI-markdown-viewer-citation-customization.WEBP)
 
 ## Handling citation warnings
 
 The `CitationWarning` event is raised when a citation contains a missing, duplicate, or invalid URL, or when the control fails to open a citation URL. You can handle this event to identify citation-related issues and implement appropriate error handling.
 
-The `MarkdownCitationWarningCode` enumeration provides the following warning types:
+The `MarkdownCitationWarningEventArgs` class exposes the following properties:
 
-- `MissingUrl` - Indicates that a citation does not contain a URL.
-- `DuplicateUrl` - Indicates that multiple citations contain the same URL.
-- `InvalidUrl` - Indicates that a citation contains an invalid or unsupported URL.
-- `LaunchFailed` - Indicates that the citation URL could not be opened.
+- `CitationId`: Gets the ID of the citation associated with the warning.
+- `Code`: Gets the warning type.
+- `Message`: Gets the description of the warning.
 
 {% tabs %}
 {% highlight xaml %}
@@ -216,10 +226,19 @@ The `MarkdownCitationWarningCode` enumeration provides the following warning typ
 
 private void MarkdownViewer_CitationWarning(object sender, MarkdownCitationWarningEventArgs e)
 {
-    System.Diagnostics.Debug.WriteLine($"Citation warning: {e.Code} - {e.Message}");
+    System.Diagnostics.Debug.WriteLine($"Citation ID: {e.CitationId}");
+    System.Diagnostics.Debug.WriteLine($"Warning Code: {e.Code}");
+    System.Diagnostics.Debug.WriteLine($"Message: {e.Message}");
 }
 
 {% endhighlight %}
 {% endtabs %}
+
+The `MarkdownCitationWarningCode` enumeration provides the following warning types:
+
+- `MissingUrl` - Indicates that a citation does not contain a URL.
+- `DuplicateUrl` - Indicates that multiple citations contain the same URL.
+- `InvalidUrl` - Indicates that a citation contains an invalid or unsupported URL.
+- `LaunchFailed` - Indicates that the citation URL could not be opened.
 
 Only absolute HTTP and HTTPS URLs and email links without credentials are supported for default navigation.
