@@ -1,4 +1,4 @@
----
+\xef\xbb\xbf---
 layout: post
 title: Conversation history in WinUI AI AssistView | Syncfusion®
 description: Learn how to display, navigate, and manage multiple conversations using conversation history in the Syncfusion® WinUI AI AssistView control.

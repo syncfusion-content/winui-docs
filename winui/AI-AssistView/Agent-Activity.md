@@ -1,4 +1,4 @@
----
+\xef\xbb\xbf---
 layout: post
 title: Agent Selector and Agent Activity in WinUI AI AssistView | Syncfusion®
 description: Learn how to show agent activity, agent modes, agent selector, plans, tool calls and approvals in the Syncfusion® WinUI AI AssistView (SfAIAssistView) control.
