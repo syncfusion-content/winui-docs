@@ -67,17 +67,19 @@ namespace CitationDemo
 
             markdownViewer.Source =
                 "# Markdown Viewer\n\n" +
-                "The Syncfusion WinUI Markdown Viewer renders formatted Markdown " +
-                "content with interactive citations. Explore its capabilities through " +
-                "[Syncfusion WinUI Controls](https://www.syncfusion.com/winui-controls) " +
-                "and learn how to integrate and customize the control using " +
+                "The Syncfusion WinUI Markdown Viewer renders formatted Markdown content " +
+                "with headings, lists, tables, images, and interactive citations. " +
+                "It allows users to preview source details, open referenced links, " +
+                "and copy citation URLs directly from the preview cards. Explore more " +
+                "features through [Syncfusion WinUI Controls](https://www.syncfusion.com/winui-controls) " +
+                "and learn about customization using " +
                 "[Syncfusion WinUI Documentation](https://help.syncfusion.com/winui/overview).\n\n" +
                 "## Citation Features\n\n" +
-                "- Display interactive citation markers.\n" +
-                "- Show preview cards with source details.\n" +
+                "- Display interactive citation markers within Markdown content.\n" +
+                "- Show preview cards with source titles, domains, and descriptions.\n" +
                 "- Open referenced URLs by clicking citation markers.\n" +
-                "- Copy citation URLs from preview cards.\n" +
-                "- Display a numbered list of cited sources.";
+                "- Copy citation URLs directly from preview cards.\n" +
+                "- Display a numbered list of cited sources below the content.";
         }
     }
 }
@@ -127,7 +129,7 @@ markdownViewer.ShowCitationSources = true;
 
 ## Handling citation clicks
 
-The `CitationClicked` event is raised when users activate a citation marker or an entry in the citation sources list.
+The `CitationClicked` event is raised when users activate a citation marker or an entry in the citation sources list. The event arguments provide the citation URL and indicate whether the citation was activated from the preview title.
 
 {% tabs %}
 {% highlight xaml %}
@@ -147,8 +149,6 @@ private void MarkdownViewer_CitationClicked(object sender, MarkdownCitationClick
 
 {% endhighlight %}
 {% endtabs %}
-
-The event arguments also provide the citation URL and indicate whether the citation was activated from the preview title.
 
 ## Customizing citation appearance
 
@@ -191,6 +191,8 @@ markdownViewer.Settings = new MarkdownStyleSettings
 
 {% endhighlight %}
 {% endtabs %}
+
+![Citation customization in WinUI Markdown Viewer](images/markdown-viewer-citation-customization.webp)
 
 ## Handling citation warnings
 
