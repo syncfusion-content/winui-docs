@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Tools Call in WinUI AI AssistView | Syncfusion®
 description: Learn how to show tool calls, ask the user to approve them, and edit tool arguments in the Syncfusion® WinUI AI AssistView (SfAIAssistView) control.
@@ -226,7 +226,7 @@ Run the app, type `Remind me tomorrow at 9:00 to call the dentist.` and send it.
 3. The control decides. It sets `Running` when the call may run, leaves `AwaitingApproval` while it waits for the user, or sets `Denied`.
 4. When the status is `Running`, run the tool, and then set `Result` and `Status = Succeeded`. Use `ErrorMessage` and `Failed` when the tool fails.
 
-`Status` uses these values: `StreamingArguments`, `Pending`, `AwaitingApproval`, `Running`, `Succeeded`, `Failed`, `Denied`, `Cancelled` and `Interrupted`.
+`Status` uses these values: `StreamingArguments`, `Pending`, `AwaitingApproval`, `Running`, `Succeeded`, `Failed`, `Denied`, `Canceled` and `Interrupted`.
 
 ## Permission mode
 

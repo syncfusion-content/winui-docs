@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Voice Mode in WinUI AI AssistView | Syncfusion®
 description: Learn how to use dictation, read aloud and hands-free voice mode in the Syncfusion® WinUI AI AssistView (SfAIAssistView) control.

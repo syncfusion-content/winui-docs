@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Agent Selector and Agent Activity in WinUI AI AssistView | Syncfusion®
 description: Learn how to show agent activity, agent modes, agent selector, plans, tool calls and approvals in the Syncfusion® WinUI AI AssistView (SfAIAssistView) control.
@@ -7,17 +7,17 @@ control: AI AssistView
 documentation: ug
 ---
 
-# Agent Selector
+# Agent Selector in WinUI AI AssistView
 
 The agent Selector lets the user choose which AI agent handles the next prompt. It appears in the composer and allows users to switch between agents designed for different tasks, such as coding, writing, and research.
 
 Each agent can have its own name, description, and availability. The selected agent determines which AI service or agent configuration processes the user's request.
 
-### Before you start
+## Before you start
 
 Create a WinUI app and install the Syncfusion.Chat.WinUI NuGet package, as described in [Getting Started](https://help.syncfusion.com/winui/ai-assistview/getting-started). The following sample runs without an AI service. Replace the scripted reply with a call to your own service and pass the selected agent's identifier with the request.
 
-### Show the Agent Selector
+## Show the Agent Selector
 
 1. Create a collection of agent items and assign it to the agent collection property.
 2. Set the selected agent to the agent that should be used first.
@@ -152,7 +152,7 @@ Run the app and select the agent button in the input box. The list shows the ava
 
 ![Agent selector in WinUI AI AssistView control](aiassistview_images/winui-aiassistview-agent-selector.webp)
 
-# Agent Activity in WinUI AI AssistView
+## Agent Activity in WinUI AI AssistView
 
 An AI agent often does more than write text. It reasons, follows a plan, calls tools, asks to run actions and marks checkpoints. The AI AssistView shows this work inside the response, so the user can see what the agent did and step in when it needs approval.
 

@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Response Rendering in WinUI AI AssistView | Syncfusion®
 description: Learn how the Syncfusion® WinUI AI AssistView (SfAIAssistView) control streams AI responses and renders Markdown, tables, LaTeX equations and Mermaid diagrams.
