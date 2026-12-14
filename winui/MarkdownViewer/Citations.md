@@ -13,12 +13,12 @@ The WinUI Markdown Viewer supports interactive citations that reference sources 
 
 ## Adding citations
 
-The `Citations` property allows you to register sources using the `MarkdownCitation` class. A Markdown hyperlink becomes a citation marker when its URL matches a registered citation URL. Other hyperlinks remain unchanged.
+The `Citations` property allows you to add and manage citation sources using the `MarkdownCitation`. When a Markdown hyperlink URL matches a registered citation URL, the control displays it as an interactive citation marker. Hyperlinks that do not match registered citations are rendered as regular hyperlinks.
 
 The following example demonstrates how to register citations and reference them in Markdown content.
 
 {% tabs %}
-{% highlight xaml tabtitle="MainWindow.xaml" %}
+{% highlight xaml %}
 
 <Window
     x:Class="CitationDemo.MainWindow"
@@ -34,7 +34,7 @@ The following example demonstrates how to register citations and reference them 
 </Window>
 
 {% endhighlight %}
-{% highlight c# tabtitle="MainWindow.xaml.cs" %}
+{% highlight C# %}
 
 using Microsoft.UI.Xaml;
 using Syncfusion.UI.Xaml.Markdown;
@@ -89,64 +89,58 @@ namespace CitationDemo
 
 ## Citation preview
 
-The `ShowCitationPreview` property controls whether a preview card appears when a citation marker is hovered over or receives keyboard focus. Its default value is `true`.
+The `ShowCitationPreview` property determines whether a citation preview card is displayed when users hover over a citation marker or navigate to it using the keyboard. The default value is `true`.
 
 The preview card displays the source title, domain, and description, along with an option to copy the citation URL.
 
 {% tabs %}
-{% highlight xaml tabtitle="MainWindow.xaml" %}
+{% highlight xaml %}
 
 <syncfusion:SfMarkdownViewer x:Name="markdownViewer"
                              ShowCitationPreview="True" />
 
 {% endhighlight %}
-{% highlight c# tabtitle="MainWindow.xaml.cs" %}
+{% highlight C# %}
 
 markdownViewer.ShowCitationPreview = true;
 
 {% endhighlight %}
 {% endtabs %}
 
-Set the `ShowCitationPreview` property to `false` to hide citation preview cards.
-
 ## Displaying citation sources
 
-The `ShowCitationSources` property controls whether a numbered list of cited sources is displayed below the Markdown content. Its default value is `false`.
+The `ShowCitationSources` property determines whether a numbered list of referenced citation sources is displayed below the Markdown content. Only citations referenced by matching Markdown hyperlinks are included in the source list. The default value is `false`.
 
 {% tabs %}
-{% highlight xaml tabtitle="MainWindow.xaml" %}
+{% highlight xaml %}
 
 <syncfusion:SfMarkdownViewer x:Name="markdownViewer"
                              ShowCitationSources="True" />
 
 {% endhighlight %}
-{% highlight c# tabtitle="MainWindow.xaml.cs" %}
+{% highlight C# %}
 
 markdownViewer.ShowCitationSources = true;
 
 {% endhighlight %}
 {% endtabs %}
 
-Only citations referenced by matching Markdown hyperlinks are included in the source list.
-
 ## Handling citation clicks
 
-The `CitationClicked` event occurs when a citation marker or source list entry is activated. By default, the control opens the associated URL when it is valid. Set the `Cancel` property to `true` to prevent the default navigation.
+The `CitationClicked` event is raised when users activate a citation marker or an entry in the citation sources list.
 
 {% tabs %}
-{% highlight xaml tabtitle="MainWindow.xaml" %}
+{% highlight xaml %}
 
 <syncfusion:SfMarkdownViewer x:Name="markdownViewer"
                              CitationClicked="MarkdownViewer_CitationClicked" />
 
 {% endhighlight %}
-{% highlight c# tabtitle="MainWindow.xaml.cs" %}
+{% highlight C# %}
 
-private void MarkdownViewer_CitationClicked(
-    object sender, MarkdownCitationClickedEventArgs e)
+private void MarkdownViewer_CitationClicked(object sender, MarkdownCitationClickedEventArgs e)
 {
-    System.Diagnostics.Debug.WriteLine(
-        $"Citation: {e.Citation?.Title}, Number: {e.Number}");
+    System.Diagnostics.Debug.WriteLine($"Citation: {e.Citation?.Title}, Number: {e.Number}");
 
     // e.Cancel = true; // Uncomment to prevent default navigation.
 }
@@ -158,12 +152,12 @@ The event arguments also provide the citation URL and indicate whether the citat
 
 ## Customizing citation appearance
 
-The `CitationStyle` property of the `MarkdownStyleSettings` class allows you to customize  can modify the foreground color, background color, font size, font weight, and font style.
+The `CitationStyle` property of the `MarkdownStyleSettings` allows you to customize the appearance of citation markers, including their foreground color, background color, font size, font weight, and font style.
 
 The following example demonstrates how to customize the citation appearance.
 
 {% tabs %}
-{% highlight xaml tabtitle="MainWindow.xaml" %}
+{% highlight xaml %}
 
 <syncfusion:SfMarkdownViewer x:Name="markdownViewer">
     <syncfusion:SfMarkdownViewer.Settings>
@@ -179,7 +173,7 @@ The following example demonstrates how to customize the citation appearance.
 </syncfusion:SfMarkdownViewer>
 
 {% endhighlight %}
-{% highlight c# tabtitle="MainWindow.xaml.cs" %}
+{% highlight C# %}
 
 using Microsoft.UI;
 using Microsoft.UI.Xaml.Media;
@@ -200,26 +194,7 @@ markdownViewer.Settings = new MarkdownStyleSettings
 
 ## Handling citation warnings
 
-The `CitationWarning` event occurs when citation data contains missing, duplicate, or invalid URLs, or when a citation URL cannot be opened.
-
-{% tabs %}
-{% highlight xaml tabtitle="MainWindow.xaml" %}
-
-<syncfusion:SfMarkdownViewer x:Name="markdownViewer"
-                             CitationWarning="MarkdownViewer_CitationWarning" />
-
-{% endhighlight %}
-{% highlight c# tabtitle="MainWindow.xaml.cs" %}
-
-private void MarkdownViewer_CitationWarning(
-    object sender, MarkdownCitationWarningEventArgs e)
-{
-    System.Diagnostics.Debug.WriteLine(
-        $"Citation warning: {e.Code} - {e.Message}");
-}
-
-{% endhighlight %}
-{% endtabs %}
+The `CitationWarning` event is raised when a citation contains a missing, duplicate, or invalid URL, or when the control fails to open a citation URL. You can handle this event to identify citation-related issues and implement appropriate error handling.
 
 The `MarkdownCitationWarningCode` enumeration provides the following warning types:
 
@@ -227,5 +202,22 @@ The `MarkdownCitationWarningCode` enumeration provides the following warning typ
 - `DuplicateUrl` - Indicates that multiple citations contain the same URL.
 - `InvalidUrl` - Indicates that a citation contains an invalid or unsupported URL.
 - `LaunchFailed` - Indicates that the citation URL could not be opened.
+
+{% tabs %}
+{% highlight xaml %}
+
+<syncfusion:SfMarkdownViewer x:Name="markdownViewer"
+                             CitationWarning="MarkdownViewer_CitationWarning" />
+
+{% endhighlight %}
+{% highlight C# %}
+
+private void MarkdownViewer_CitationWarning(object sender, MarkdownCitationWarningEventArgs e)
+{
+    System.Diagnostics.Debug.WriteLine($"Citation warning: {e.Code} - {e.Message}");
+}
+
+{% endhighlight %}
+{% endtabs %}
 
 Only absolute HTTP and HTTPS URLs and email links without credentials are supported for default navigation.
