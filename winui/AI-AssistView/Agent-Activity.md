@@ -121,11 +121,11 @@ namespace AgentSelector
 
 ![Agent selector in WinUI AI AssistView control](aiassistview_images/winui-aiassistview-agent-selector.webp)
 
-# Reasoning in WinUI AI AssistView
+## Reasoning in WinUI AI AssistView
 
 Some models think before they answer. The AI AssistView shows this thinking in a collapsible block above the response. The block shows "Thinking" while the reasoning streams, and collapses when the answer starts.
 
-## Enable reasoning
+### Enable reasoning
 
 Set `ShowReasoning` to `True` to show the reasoning block and the reasoning options in the composer. Set `ReasoningEffort` to `Low`, `Medium` or `High` to choose the default effort. The user can change both in the composer.
 
@@ -240,29 +240,29 @@ namespace Reasoning
 
 {% endtabs %}
 
-## Stream the reasoning and the answer
+### Stream the reasoning and the answer
 
 `StreamResponseAsync` reads the chunks of your service. Each `AIResponseChunk` is either `Reasoning` or `Text`. The control puts reasoning chunks in the reasoning block and text chunks in the response.
 
 To control the stream yourself, call `StartReasoning(message)`, `AppendReasoning(message, chunk)` and `CompleteReasoning(message)`.
 
-## Read the user's choice
+### Read the user's choice
 
 The `PromptRequest` event reports the effort that the user chose in `e.ReasoningEffort`. Send it to your AI service with the prompt. Set `e.Handled` to `True` because your code sends the prompt.
 
-## Stop
+### Stop
 
 Cancel the token in the `StopResponding` handler. See [Stop Responding](https://help.syncfusion.com/winui/ai-assistview/stop-responding).
 
 ![Reasoning in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_reasoning.png)
 
-# Tools Call in WinUI AI AssistView
+## Tools Call in WinUI AI AssistView
 
 An AI agent can call tools, such as a note search or a file writer. The AI AssistView shows each tool call inside the response. A call that can change data waits on an approval card, so the user decides before the tool runs.
 
 Your application adds a `ToolCallActivity` to the `AgentActivities` collection of the response and updates its `Status` as the tool runs.
 
-## Add the control
+### Add the control
 
 {% tabs %}
 
@@ -387,7 +387,7 @@ namespace ToolsCall
 
 {% endtabs %}
 
-## How a call runs
+### How a call runs
 
 1. Add the `ToolCallActivity` to `response.AgentActivities`.
 2. Set `Status` to `AwaitingApproval`.
@@ -396,7 +396,7 @@ namespace ToolsCall
 
 `Status` uses these values: `StreamingArguments`, `Pending`, `AwaitingApproval`, `Running`, `Succeeded`, `Failed`, `Denied`, `Canceled` and `Interrupted`.
 
-## Permission mode
+### Permission mode
 
 `ToolPermissionMode` decides what the control does with a call that is set to ask.
 
@@ -430,11 +430,11 @@ chat.ToolPermissionPolicy = new ReadOnlyAllowedPolicy();
 
 {% endtabs %}
 
-## Edit arguments
+### Edit arguments
 
 Set `AllowToolArgumentEditing` to `True` to let the user edit the arguments on the approval card before approving. Read the edited text from `call.Arguments` after the status changes to `Running`, or from `ToolApprovalResolvedEventArgs.EditedArguments` in the `ToolApprovalResolved` event.
 
-## Approve or deny from code
+### Approve or deny from code
 
 | Member | Description |
 |--------|-------------|
@@ -445,7 +445,7 @@ Set `AllowToolArgumentEditing` to `True` to let the user edit the arguments on t
 | `AlwaysAllowedTools` | The tools that the user allowed always. |
 | `RevokeAlwaysAllow(origin, toolName)` | Removes a tool from that list. |
 
-## Events
+### Events
 
 | Event | Raised when |
 |-------|-------------|
