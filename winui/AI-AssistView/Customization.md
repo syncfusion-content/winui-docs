@@ -452,7 +452,6 @@ namespace FileAttachment
         {
             return new TextMessage
             {
-                Author = user,
                 DateTime = DateTime.Now.AddMinutes(-minutesAgo),
                 Text = text
             };
@@ -462,7 +461,6 @@ namespace FileAttachment
         {
             return new TextMessage
             {
-                Author = bot,
                 DateTime = DateTime.Now.AddMinutes(-minutesAgo),
                 Text = text
             };
@@ -513,8 +511,6 @@ namespace DisclaimerText
     public sealed partial class MainWindow : Window
     {
         private readonly ObservableCollection<object> messages = new ObservableCollection<object>();
-        private readonly Author user = new Author { Name = "John" };
-        private readonly Author bot = new Author { Name = "Bot" };
 
         public MainWindow()
         {
@@ -525,7 +521,6 @@ namespace DisclaimerText
                 "I can explain general ideas, but I am not a lawyer. " +
                 "For a legal decision, please check with a qualified professional.", 1));
             // Configure the AI AssistView.
-            chat.CurrentUser = user;
             chat.Messages = messages;
         }
 
@@ -550,7 +545,6 @@ namespace DisclaimerText
         {
             return new TextMessage
             {
-                Author = user,
                 DateTime = DateTime.Now.AddMinutes(-minutesAgo),
                 Text = text
             };
@@ -560,7 +554,6 @@ namespace DisclaimerText
         {
             return new TextMessage
             {
-                Author = bot,
                 DateTime = DateTime.Now.AddMinutes(-minutesAgo),
                 Text = text
             };
@@ -625,7 +618,6 @@ namespace EditRequest
             messages.Add(Ask("Suggest a name for a note-taking app.", 2));
             messages.Add(Answer("How about **JotBox**?", 1));
             // Configure the AI AssistView.
-            chat.CurrentUser = user;
             chat.Messages = messages;
         }
 
@@ -649,7 +641,6 @@ namespace EditRequest
         {
             return new TextMessage
             {
-                Author = user,
                 DateTime = DateTime.Now.AddMinutes(-minutesAgo),
                 Text = text
             };
@@ -659,7 +650,6 @@ namespace EditRequest
         {
             return new TextMessage
             {
-                Author = bot,
                 DateTime = DateTime.Now.AddMinutes(-minutesAgo),
                 Text = text
             };

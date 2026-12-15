@@ -174,14 +174,13 @@ namespace PromptSuggestions
             e.Handled = true;
             if (e.InputMessage is not ITextMessage message || string.IsNullOrWhiteSpace(message.Text))
                 return;
-            chats.Add(new TextMessage { Text = message.Text, DateTime = DateTime.Now, Author = chat.CurrentUser });
+            chats.Add(new TextMessage { Text = message.Text, DateTime = DateTime.Now});
             // Replace the next lines with a call to your AI service.
             chat.ShowTypingIndicator = true;
             await Task.Delay(1000);
             chat.ShowTypingIndicator = false;
             chats.Add(new TextMessage
             {
-                Author = new Author { Name = "Bot" },
                 DateTime = DateTime.Now,
                 Text = "This is a scripted reply to: " + message.Text
             });

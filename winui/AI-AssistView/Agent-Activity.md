@@ -67,7 +67,6 @@ namespace AgentSelector
                 "- **Day 3**: A day trip to Sintra.\n\n" +
                 "Want me to add restaurants and travel times?", 1));
             // Configure the AI AssistView.
-            chat.CurrentUser = user;
             chat.Messages = messages;
             // Configure the agent selector.
             chat.AgentModes = modes;
@@ -97,7 +96,6 @@ namespace AgentSelector
         {
             return new TextMessage
             {
-                Author = user,
                 DateTime = DateTime.Now.AddMinutes(-minutesAgo),
                 Text = text
             };
@@ -107,7 +105,6 @@ namespace AgentSelector
         {
             return new TextMessage
             {
-                Author = bot,
                 DateTime = DateTime.Now.AddMinutes(-minutesAgo),
                 Text = text
             };
