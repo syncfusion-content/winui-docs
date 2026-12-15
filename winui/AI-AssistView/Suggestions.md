@@ -123,10 +123,6 @@ Prompt Suggestions are starter prompts that appear below the input box when the 
 * The prompts appear only while `Messages` has no items. After the first message, they are hidden and the `Suggestions` row takes over.
 * When the user selects a prompt, the control sends it at once. It raises `PromptRequest` with the prompt text, as if the user had typed it.
 
-### Before you start
-
-Create a WinUI app and install the Syncfusion.Chat.WinUI NuGet package, as described in [Getting Started](https://help.syncfusion.com/winui/ai-assistview/getting-started). The following sample runs without an AI service. Replace the scripted reply in `Chat_PromptRequest` with a call to your own service.
-
 ### Show Prompt Suggestions
 
 Assign a collection of strings to `PromptSuggestions`. If the collection implements `INotifyCollectionChanged`, such as `ObservableCollection<string>`, the prompts update when you add or remove items.
@@ -140,7 +136,6 @@ Assign a collection of strings to `PromptSuggestions`. If the collection impleme
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
-
     <Grid>
         <syncfusion:SfAIAssistView x:Name="chat" PromptRequest="Chat_PromptRequest" />
     </Grid>
@@ -165,8 +160,6 @@ namespace PromptSuggestions
         public MainWindow()
         {
             this.InitializeComponent();
-
-            chat.CurrentUser = new Author { Name = "John" };
             chat.Messages = chats;
             chat.PromptSuggestions = new ObservableCollection<string>
             {
@@ -181,14 +174,11 @@ namespace PromptSuggestions
             e.Handled = true;
             if (e.InputMessage is not ITextMessage message || string.IsNullOrWhiteSpace(message.Text))
                 return;
-
             chats.Add(new TextMessage { Text = message.Text, DateTime = DateTime.Now, Author = chat.CurrentUser });
-
             // Replace the next lines with a call to your AI service.
             chat.ShowTypingIndicator = true;
             await Task.Delay(1000);
             chat.ShowTypingIndicator = false;
-
             chats.Add(new TextMessage
             {
                 Author = new Author { Name = "Bot" },

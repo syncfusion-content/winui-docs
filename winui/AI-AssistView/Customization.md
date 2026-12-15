@@ -347,21 +347,14 @@ The following sample shows a message with two attachments. It does not connect t
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
-
-    <Grid Background="#F3F3F3" RequestedTheme="Light">
-
+    <Grid>
         <syncfusion:SfAIAssistView
             x:Name="chat"
-            Margin="24"
-            MaxWidth="1100"
-            Background="#F3F3F3"
             ShowAttachmentButton="True"
             MaxAttachmentCount="5"
-            InputPlaceholderText="Ask a question or attach a file"
             AttachmentButtonClicked="Chat_AttachmentButtonClicked"
             FilesSelected="Chat_FilesSelected"
             PromptRequest="Chat_PromptRequest" />
-
     </Grid>
 </Window>
 
@@ -383,18 +376,13 @@ namespace FileAttachment
     {
         private readonly ObservableCollection<object> messages = new ObservableCollection<object>();
 
-        private readonly Author user = new Author { Name = "John" };
-        private readonly Author bot = new Author { Name = "Bot" };
-
         public MainWindow()
         {
             this.InitializeComponent();
-
             // Create two sample files so that the attachments show a name, a type and a size.
             // In your app, use the paths of real files.
             var report = CreateSampleFile("Q3-sales-report.pdf", 842);
             var chart = CreateSampleFile("revenue-chart.png", 215);
-
             // Add a request that already carries two attachments.
             var request = Ask("Please summarize the attached report and explain the revenue chart.", 3);
             request.Attachments = new List<ChatAttachment>
@@ -402,9 +390,7 @@ namespace FileAttachment
                 new ChatAttachment(report),
                 new ChatAttachment(chart)
             };
-
             messages.Add(request);
-
             messages.Add(Answer(
                 "I read both files.\n\n" +
                 "**Q3-sales-report.pdf**\n" +
@@ -414,11 +400,8 @@ namespace FileAttachment
                 "**revenue-chart.png**\n" +
                 "The chart shows a steady climb from July to September, " +
                 "with the sharpest rise in August.", 2));
-
             // Configure the AI AssistView.
-            chat.CurrentUser = user;
             chat.Messages = messages;
-
             // The largest file the user can attach, in bytes (10 MB).
             chat.MaxAttachmentSize = 10 * 1024 * 1024;
         }
@@ -441,21 +424,14 @@ namespace FileAttachment
         private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
         {
             e.Handled = true;
-
             if (e.InputMessage is not TextMessage message)
                 return;
-
             // Add the request together with its attachments.
             if (!messages.Contains(message))
                 messages.Add(message);
-
             // Simulate an AI response.
             chat.ShowTypingIndicator = true;
-
             await Task.Delay(400);
-
-            chat.ShowTypingIndicator = false;
-
             // Replace this scripted reply with a call to your AI service.
             messages.Add(Answer(
                 "This sample uses scripted answers. " +
@@ -466,11 +442,9 @@ namespace FileAttachment
         {
             string folder = Path.Combine(Path.GetTempPath(), "AssistViewSampleFiles");
             Directory.CreateDirectory(folder);
-
             string path = Path.Combine(folder, name);
             if (!File.Exists(path))
                 File.WriteAllBytes(path, new byte[sizeInKb * 1024]);
-
             return path;
         }
 
@@ -515,18 +489,12 @@ Set `ShowDisclaimer` to `True` to show a short notice below the input box. Use `
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
-
-    <Grid Background="#F3F3F3" RequestedTheme="Light">
-
+    <Grid>
         <syncfusion:SfAIAssistView
             x:Name="chat"
-            Margin="24"
-            MaxWidth="1100"
-            Background="#F3F3F3"
             ShowDisclaimer="True"
             DisclaimerText="AI-generated content may be incorrect. Check important information before you act on it."
             PromptRequest="Chat_PromptRequest" />
-
     </Grid>
 </Window>
 
@@ -545,21 +513,17 @@ namespace DisclaimerText
     public sealed partial class MainWindow : Window
     {
         private readonly ObservableCollection<object> messages = new ObservableCollection<object>();
-
         private readonly Author user = new Author { Name = "John" };
         private readonly Author bot = new Author { Name = "Bot" };
 
         public MainWindow()
         {
             this.InitializeComponent();
-
             // Add sample conversation messages.
             messages.Add(Ask("Can I rely on this answer for a legal decision?", 2));
-
             messages.Add(Answer(
                 "I can explain general ideas, but I am not a lawyer. " +
                 "For a legal decision, please check with a qualified professional.", 1));
-
             // Configure the AI AssistView.
             chat.CurrentUser = user;
             chat.Messages = messages;
@@ -568,20 +532,14 @@ namespace DisclaimerText
         private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
         {
             e.Handled = true;
-
             if (e.InputMessage is not ITextMessage message || string.IsNullOrWhiteSpace(message.Text))
                 return;
-
             // Add the user message.
             messages.Add(Ask(message.Text));
-
             // Simulate an AI response.
             chat.ShowTypingIndicator = true;
-
             await Task.Delay(400);
-
             chat.ShowTypingIndicator = false;
-
             // Replace this scripted reply with a call to your AI service.
             messages.Add(Answer(
                 "This sample uses scripted answers. " +
@@ -637,17 +595,10 @@ Edit request is on by default, and no property is needed. Do not add the request
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
-
-    <Grid Background="#F3F3F3" RequestedTheme="Light">
-
+    <Grid>
         <syncfusion:SfAIAssistView
             x:Name="chat"
-            Margin="24"
-            MaxWidth="1100"
-            Background="#F3F3F3"
-            InputPlaceholderText="Type your message here..."
             PromptRequest="Chat_PromptRequest" />
-
     </Grid>
 </Window>
 
@@ -667,17 +618,12 @@ namespace EditRequest
     {
         private readonly ObservableCollection<object> messages = new ObservableCollection<object>();
 
-        private readonly Author user = new Author { Name = "John" };
-        private readonly Author bot = new Author { Name = "Bot" };
-
         public MainWindow()
         {
             this.InitializeComponent();
-
             // Add sample conversation messages.
             messages.Add(Ask("Suggest a name for a note-taking app.", 2));
             messages.Add(Answer("How about **JotBox**?", 1));
-
             // Configure the AI AssistView.
             chat.CurrentUser = user;
             chat.Messages = messages;
@@ -689,14 +635,9 @@ namespace EditRequest
         {
             if (e.InputMessage is not ITextMessage message || string.IsNullOrWhiteSpace(message.Text))
                 return;
-
             // Simulate an AI response.
-            chat.ShowTypingIndicator = true;
-
             await Task.Delay(400);
-
             chat.ShowTypingIndicator = false;
-
             // Replace this scripted reply with a call to your AI service.
             // For an edited request, the control places the reply directly below the request.
             messages.Add(Answer(
