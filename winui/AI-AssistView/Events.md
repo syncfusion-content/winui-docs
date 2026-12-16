@@ -93,8 +93,6 @@ chat.ConversationCreated += (s, e) =>
 
 ## Model and response details events
 
-Use these events with the [model selector and response details](https://help.syncfusion.com/winui/ai-assistview/ai-details).
-
 | Event | Raised when |
 |-------|-------------|
 | `ModelChanging` | The model is about to change. Set `Cancel` to `True` to keep the old model. The arguments have `OldModel` and `NewModel`. |
@@ -128,8 +126,6 @@ chat.ResponseDetailsOpened += (s, e) =>
 
 ## Generative UI events
 
-Use these events with [generative UI](https://help.syncfusion.com/winui/ai-assistview/generative-ui).
-
 | Event | Raised when |
 |-------|-------------|
 | `UiActionInvoking` | A button in a generated view is about to run its action. Set `SubmissionSummary`, the line that the thread records, and `SendsToAgent`. |
@@ -160,8 +156,6 @@ chat.UiActionInvoked += (s, e) =>
 
 ## Tool call events
 
-Use these events with [tools call](https://help.syncfusion.com/winui/ai-assistview/agent-activity).
-
 | Event | Raised when |
 |-------|-------------|
 | `ToolApprovalRequested` | A call starts to wait for approval. |
@@ -187,8 +181,6 @@ chat.ToolApprovalResolved += (s, e) =>
 {% endtabs %}
 
 ## Agent events
-
-Use these events with [agent modes and agent planning](https://help.syncfusion.com/winui/ai-assistview/agent-activity).
 
 | Event | Raised when |
 |-------|-------------|
@@ -225,8 +217,6 @@ chat.ExecutionCompleted += (s, e) =>
 {% endtabs %}
 
 ## Speech and voice mode events
-
-Use these events with [speech to text, text to speech and voice mode](https://help.syncfusion.com/winui/ai-assistview/voice-mode).
 
 | Event | Raised when |
 |-------|-------------|
