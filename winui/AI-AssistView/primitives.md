@@ -51,8 +51,7 @@ Set `ShowAttachButton` and `ShowVoiceModeButton` to show the optional buttons. T
                             ShowVoiceModeButton="True"
                             PromptSubmitted="PromptInput_PromptSubmitted"
                             StopRequested="PromptInput_StopRequested"
-                            AttachRequested="PromptInput_AttachRequested"
-                            VoiceModeRequested="PromptInput_VoiceModeRequested"/>
+                            AttachRequested="PromptInput_AttachRequested"/>
 
 {% endhighlight %}
 
@@ -92,11 +91,6 @@ private void PromptInput_AttachRequested(object sender, EventArgs e)
     promptInput.Attachments.Add(new PromptInputViewAttachment($"C:\\Reports\\Quarterly-{next}.pdf") { Description = $"{240 + next * 18} KB" });
 }
 
-private void PromptInput_VoiceModeRequested(object sender, EventArgs e)
-{
-    // Start your own voice capture here.
-}
-
 {% endhighlight %}
 
 {% highlight c# tabtitle="ViewModel.cs" %}
@@ -132,8 +126,7 @@ A model can be marked unavailable with a reason, and the user cannot select it. 
 <syncfusion:ModelSelector Models="{Binding Models}"
                           SelectedModel="{Binding SelectorModel, Mode=TwoWay}"
                           Header="Model"
-                          ModelChanging="ModelSelector_ModelChanging"
-                          ModelChanged="ModelSelector_ModelChanged"/>
+                          ModelChanging="ModelSelector_ModelChanging"/>
 
 {% endhighlight %}
 
@@ -145,11 +138,6 @@ private void ModelSelector_ModelChanging(object sender, ModelSelectorChangingEve
 {
     // Keep the current model, for example while a reply is running.
     e.Cancel = !allowModelChange;
-}
-
-private void ModelSelector_ModelChanged(object sender, ModelSelectorChangedEventArgs e)
-{
-    // Use the new model for the next request.
 }
 
 {% endhighlight %}
@@ -188,29 +176,7 @@ The control only asks. Your app runs the action after the `Approved` event. Set 
                          AffectedItems="{Binding AffectedItems}"
                          ApproveText="Delete"
                          RejectText="Keep"
-                         IsEditable="True"
-                         Approved="Approval_Approved"
-                         Rejected="Approval_Rejected"
-                         EditRequested="Approval_EditRequested"/>
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="MainPage.xaml.cs" %}
-
-private void Approval_Approved(object sender, EventArgs e)
-{
-    // Run the action here.
-}
-
-private void Approval_Rejected(object sender, EventArgs e)
-{
-    // Leave everything unchanged.
-}
-
-private void Approval_EditRequested(object sender, EventArgs e)
-{
-    // Show your own editor.
-}
+                         IsEditable="True"/>
 
 {% endhighlight %}
 
@@ -270,35 +236,7 @@ Each change raises an event. Your app saves the change in its own store.
 <syncfusion:ConversationManager Conversations="{Binding Conversations}"
                                 SelectedConversation="{Binding SelectedConversation, Mode=TwoWay}"
                                 Header="Assistant"
-                                ConversationChanged="Conversations_ConversationChanged"
-                                ConversationUpdated="Conversations_ConversationUpdated"
-                                ConversationDeleted="Conversations_ConversationDeleted"
-                                NewConversationRequested="Conversations_NewConversationRequested"/>
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="MainPage.xaml.cs" %}
-
-private void Conversations_ConversationChanged(object sender, ConversationManagerChangedEventArgs e)
-{
-    // The user selected another conversation. Load its messages.
-}
-
-private void Conversations_ConversationUpdated(object sender, ConversationManagerUpdatedEventArgs e)
-{
-    // A conversation was renamed, pinned or archived. Save it.
-    string oldTitle = e.OldTitle;
-}
-
-private void Conversations_ConversationDeleted(object sender, ConversationManagerDeletedEventArgs e)
-{
-    // Remove the conversation from your store.
-}
-
-private void Conversations_NewConversationRequested(object sender, EventArgs e)
-{
-    // Create an empty conversation.
-}
+                                Header="Assistant"/>
 
 {% endhighlight %}
 
@@ -591,8 +529,7 @@ The control never runs an action. List the actions you accept in `AllowedActions
 {% highlight xaml tabtitle="MainPage.xaml" %}
 
 <syncfusion:GenerativeUI x:Name="generated"
-                         Title="Login"
-                         Action="Generated_Action"/>
+                         Title="Login"/>
 
 {% endhighlight %}
 
@@ -618,12 +555,6 @@ public MainPage()
     this.InitializeComponent();
     generated.AllowedActions = new List<string> { "signIn" };
     generated.Payload = LoginPayload;
-}
-
-private void Generated_Action(object sender, GenerativeUIActionEventArgs e)
-{
-    // e.Action is "signIn". e.Params holds the email and the remember value.
-    // The password is not in the params. Read it from your own state.
 }
 
 {% endhighlight %}
