@@ -126,7 +126,7 @@ Call `Reset()` to set every count back to 0 for a new conversation. The model na
 | `ContextUsageWarningThreshold` | Percentage of the window at which the indicator shows the warning level. |
 | `ContextUsageCriticalThreshold` | Percentage of the window at which the indicator shows the critical level. |
 
-![Context Usage Indicator in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_context_usage_indicator.png)
+![Context Usage Indicator in WinUI AI AssistView control](aiassistview_images/winui-ai-assistview-context-details.webp)
 
 ## Model Selector
 
@@ -227,13 +227,6 @@ namespace ModelSelector
 | `IsReasoningSupported` | Marks a model that can show its reasoning. |
 | `IsAvailable` | When `False`, the model is shown but the user cannot select it. |
 | `UnavailableReason` | The text that explains why the model is not available. |
-
-### Events
-
-| Event | Description |
-|-------|-------------|
-| `ModelChanging` | Raised before the model changes. Set `Cancel` to `True` to keep the old model. The arguments have `OldModel` and `NewModel`. |
-| `ModelChanged` | Raised after the model changed. `Cause` tells why: `Selection`, `ConversationSwitch` or `ModelListChanged`. |
 
 Set `ModelId` on the `TextMessage` of each response. The control then knows which model produced the response. It also restores the model when the user opens a saved conversation.
 
@@ -366,9 +359,5 @@ Every value is optional. A value that is `null` is shown as a dash, and a report
 | `IsUsageEstimated` | Marks the token counts as estimates. |
 | `ModelId` | The model name shown in the footer. |
 | `CompletedAt` | The time the response finished. |
-
-### Event
-
-The `ResponseDetailsOpened` event is raised when the user opens the popup. `e.Metrics` returns the metrics of that response.
 
 ![Response Details in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_response_details.png)

@@ -30,7 +30,7 @@ Each agent can have its own name, description, and availability. The selected ag
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
     <Grid>
-        <syncfusion:SfAIAssistView ShowAgentSelector="True" PromptRequest="Chat_PromptRequest"></syncfusion:SfAIAssistView>
+        <syncfusion:SfAIAssistView x:Name="chat" ShowAgentSelector="True" PromptRequest="Chat_PromptRequest"></syncfusion:SfAIAssistView>
     </Grid>
 </Window>
 
@@ -377,6 +377,24 @@ namespace ToolsCall
             create.Status = ToolCallStatus.AwaitingApproval;
             reply.StatusText = "Waiting for your approval";
         }
+
+        private TextMessage Ask(string text, int minutesAgo = 0)
+        {
+            return new TextMessage
+            {
+                DateTime = DateTime.Now.AddMinutes(-minutesAgo),
+                Text = text
+            };
+        }
+ 
+        private TextMessage Answer(string text, int minutesAgo = 0)
+        {
+            return new TextMessage
+            {
+                DateTime = DateTime.Now.AddMinutes(-minutesAgo),
+                Text = text
+            };
+        }
     }
 }
 
@@ -393,7 +411,7 @@ namespace ToolsCall
 
 `Status` uses these values: `StreamingArguments`, `Pending`, `AwaitingApproval`, `Running`, `Succeeded`, `Failed`, `Denied`, `Canceled` and `Interrupted`.
 
-### Permission mode
+### Approval Card
 
 `ToolPermissionMode` decides what the control does with a call that is set to ask.
 
@@ -427,6 +445,8 @@ chat.ToolPermissionPolicy = new ReadOnlyAllowedPolicy();
 
 {% endtabs %}
 
+![Approval Card in WinUI AI AssistView control](aiassistview_images/winui-ai-assistview-tools-call.webp)
+
 ### Edit arguments
 
 Set `AllowToolArgumentEditing` to `True` to let the user edit the arguments on the approval card before approving. Read the edited text from `call.Arguments` after the status changes to `Running`, or from `ToolApprovalResolvedEventArgs.EditedArguments` in the `ToolApprovalResolved` event.
@@ -442,17 +462,9 @@ Set `AllowToolArgumentEditing` to `True` to let the user edit the arguments on t
 | `AlwaysAllowedTools` | The tools that the user allowed always. |
 | `RevokeAlwaysAllow(origin, toolName)` | Removes a tool from that list. |
 
-### Events
+![Tools Call in WinUI AI AssistView control](aiassistview_images/winui-ai-assistview-tools-call.webp)
 
-| Event | Raised when |
-|-------|-------------|
-| `ToolApprovalRequested` | A call starts to wait for approval. |
-| `ToolApprovalResolved` | The user, your code or a policy answers a call. `Cause` is `User`, `Programmatic`, `AlwaysAllowed` or `Policy`. |
-| `ToolExecutionChanged` | The status of a call changes. |
-
-![Tools Call in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_tools_call.png)
-
-## Agent Activity in WinUI AI AssistView
+## Agent Planning in WinUI AI AssistView
 
 An AI agent often does more than write text. It reasons, follows a plan, calls tools, asks to run actions and marks checkpoints. The AI AssistView shows this work inside the response, so the user can see what the agent did and step in when it needs approval.
 
@@ -465,7 +477,7 @@ Your application fills the `AgentActivities` collection of the response `TextMes
 {% highlight xaml tabtitle="MainWindow.xaml" %}
 
 <Window
-    x:Class="AgentActivity.MainWindow"
+    x:Class="AgentPlanning.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:GettingStarted"
@@ -489,7 +501,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace AgentActivity
+namespace AgentPlanning
 {
     // Ask any question and the agent runs: reasoning streams, a plan with three steps appears, a search tool and a
     // page-read tool run inside the steps, and the answer streams in. The tools are scripted, so no AI service is needed.
@@ -621,7 +633,7 @@ namespace AgentActivity
 
 {% endtabs %}
 
-![Agent Activity in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_agent_activity.png)
+![Agent Planning in WinUI AI AssistView control](aiassistview_images/winui-ai-assistview-agent-activity.webp)
 
 ## Display mode
 
@@ -663,15 +675,3 @@ You can also change the mode from code with `SelectAgentMode(idOrName)`.
 * **Plan:** Set `response.PlanState = PlanState.Proposed` after you add the steps. The plan card asks the user to approve, edit or reject the plan. The `ActionResolved` event reports the answer. Call `ResolvePlan(message, approve, reason)` to answer from code.
 * **Action:** An `ActionActivity` waits for the user to allow or deny it. Call `ResolveAction(id, allow, reason)` to answer from code.
 * **Checkpoint:** A `CheckpointActivity` lets the user restore an earlier state. Call `RestoreCheckpoint(id)` to restore from code.
-
-## Events
-
-| Event | Raised when |
-|-------|-------------|
-| `AgentStateChanged` | The state of the agent changes. |
-| `AgentModeChanging` | The user selects another mode. The event can be canceled. |
-| `AgentModeChanged` | The mode has changed. |
-| `OrchestrationStateChanged` | The run phase changes, for example from `Streaming` to `AwaitingApproval`. |
-| `ActionRequested` | A plan or an action waits for the user. |
-| `ActionResolved` | The user answers a plan or an action, or restores a checkpoint. |
-| `ExecutionCompleted` | The run ends. |

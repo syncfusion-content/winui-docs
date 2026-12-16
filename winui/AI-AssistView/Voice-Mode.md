@@ -424,20 +424,6 @@ namespace VoiceMode
 | `EnterVoiceMode()` | Opens voice mode. |
 | `ExitVoiceMode()` | Closes voice mode. The conversation is kept. |
 | `InterruptVoiceResponse()` | Stops the answer that is being read, or the wait for it. |
-## Events
-
-| Event | Description |
-|-------|-------------|
-| `SpeechInputStarted` | Dictation started. `Mode`, `Language` and `StartTime` describe it. |
-| `SpeechInputEnded` | Dictation ended. `Reason` tells why, for example `UserStopped` or `SilenceTimeout`. `FinalText` holds the words. |
-| `SpeechOutputStarting` | A response is about to be read. Change `SpokenText` or set `Cancel`. |
-| `SpeechOutputStarted` | Reading started. `MessageId` identifies the response. |
-| `SpeechOutputEnded` | Reading ended. `Reason` tells why, for example `Completed` or `UserStopped`. |
-| `SpeechError` | A speech error. `Category` is one of `NoSpeech`, `AudioCaptureFailed`, `NetworkFailed`, `LanguageUnsupported`, `PermissionDenied`, `RecognizerUnavailable` or `SynthesizerUnavailable`. |
-| `SpeechCapabilityChanged` | A recognizer or synthesizer became available or unavailable. `IsInputAvailable` and `IsOutputAvailable` give the new state. |
-| `VoiceModeEntered` | Voice mode opened. |
-| `VoiceStateChanged` | The voice state changed. `OldState`, `NewState` and `Change` describe it. |
-| `VoiceModeExited` | Voice mode closed. `Reason` is `Exited`, `Closed` or `Failed`. |
 
 ![Voice mode in WinUI AI AssistView control](aiassistview_images/winui-aiassistview-voice-interaction.webp)
 

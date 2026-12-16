@@ -247,10 +247,6 @@ Set `ShowNavigationView` to `True`. No other setting is needed. The sample adds 
 
 {% endtabs %}
 
-### Event
-
-`ConversationCreated` is raised after a branch is created. `e.Conversation` is the new conversation. `e.Cause` is `User` when the user selected **Branch in new chat**. Use it to save the new conversation in your own storage.
-
 ![Conversation Branching in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_conversation_branching.png)
 
 ### Conversation title and export
@@ -283,25 +279,3 @@ To hide the bar items, set the properties to `False`:
 {% endhighlight %}
 
 {% endtabs %}
-
-### Conversation manager properties
-
-The SfAIAssistView control provides the following properties to configure and manage conversations:
-
-1. **Conversations**: Gets or sets the collection of conversations displayed in the navigation view.
-2. **Messages**: Gets or sets the collection of messages displayed in the active conversation.
-3. **ShowNavigationView**: Shows or hides the conversation navigation view.
-4. **NavigationHeader**: Customizes the header text displayed in the navigation view.
-5. **ShowConversationTitle**: Shows or hides the title of the active conversation.
-6. **AllowTemporaryChat**: Enables users to start temporary conversations.
-7. **ShowExportButton**: Shows or hides the conversation export button.
-8. **EnableStopResponding**: Enables users to stop an ongoing AI response.
-
-### Conversation item properties
-
-The AssistConversationItem class represents an individual conversation in the history list. It provides the following properties:
-
-1. **Title**: Specifies the title displayed for the conversation.
-2. **DateTime**: Specifies the date and time used to organize conversations in the navigation view.
-3. **IsPinned**: Specifies whether the conversation is pinned to the top of the navigation view.
-4. **AssistItems**: Contains the messages associated with the conversation.
