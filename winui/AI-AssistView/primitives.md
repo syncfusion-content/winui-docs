@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Primitive Controls in WinUI AI AssistView | Syncfusion®
-description: Learn how to use the standalone primitive controls of the Syncfusion® WinUI chat library, such as PromptInputView, ModelSelector, ApprovalCard, CitationViewer, ConversationManager, ToolsCallView, AgentSelector, AgentTrace, AgentActivityView and GenerativeUI.
+description: Learn how to use the standalone primitive controls of the Syncfusion® WinUI chat library, such as prompt input, model selector and approval card.
 platform: WinUI
 control: AI AssistView
 documentation: ug
