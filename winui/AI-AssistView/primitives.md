@@ -235,16 +235,42 @@ Each change raises an event. Your app saves the change in its own store.
 
 <syncfusion:ConversationManager Conversations="{Binding Conversations}"
                                 SelectedConversation="{Binding SelectedConversation, Mode=TwoWay}"
-                                Header="Assistant"
                                 Header="Assistant"/>
 
 {% endhighlight %}
 
 {% highlight c# tabtitle="ViewModel.cs" %}
 
-public ObservableCollection<AssistConversationItem> Conversations { get; } = new ObservableCollection<AssistConversationItem>();
+private AssistConversationItem selectedConversation;
 
-public AssistConversationItem SelectedConversation { get; set; }
+public ObservableCollection<AssistConversationItem> Conversations { get; }
+
+public AssistConversationItem SelectedConversation
+{
+    get => selectedConversation;
+    set
+    {
+        selectedConversation = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedConversation)));
+    }
+}
+
+public ViewModel()
+{
+    // The conversations are grouped by date: Today, Yesterday and Previous 7 days.
+    Conversations = new ObservableCollection<AssistConversationItem>
+    {
+        new AssistConversationItem { Title = "How to Improve Code Quality", DateTime = DateTime.Now.AddMinutes(-30) },
+        new AssistConversationItem { Title = "Best Practices for API Design", DateTime = DateTime.Now.AddDays(-1) },
+        new AssistConversationItem { Title = "Cloud Migration Strategy", DateTime = DateTime.Now.AddDays(-2) },
+        new AssistConversationItem { Title = "Database Optimization Tips", DateTime = DateTime.Now.AddDays(-3) },
+        new AssistConversationItem { Title = "Security Considerations", DateTime = DateTime.Now.AddDays(-4) },
+        new AssistConversationItem { Title = "Performance Tuning", DateTime = DateTime.Now.AddDays(-5) }
+    };
+    SelectedConversation = Conversations[0];
+}
+
+public event PropertyChangedEventHandler PropertyChanged;
 
 {% endhighlight %}
 {% endtabs %}
