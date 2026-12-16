@@ -50,7 +50,6 @@ Use these events with the [file attachment](https://help.syncfusion.com/winui/ai
 The following code uses your own file picker, and reads the files that the user selects.
 
 {% tabs %}
-
 {% highlight C# %}
 
 chat.AttachmentButtonClicked += (s, e) =>
@@ -68,7 +67,6 @@ chat.FilesSelected += (s, e) =>
 };
 
 {% endhighlight %}
-
 {% endtabs %}
 
 ## Conversation events
@@ -82,7 +80,6 @@ Use these events with [conversation history and branching](https://help.syncfusi
 The following code reads a conversation that the control creates.
 
 {% tabs %}
-
 {% highlight C# %}
 
 chat.ConversationCreated += (s, e) =>
@@ -92,7 +89,6 @@ chat.ConversationCreated += (s, e) =>
 };
 
 {% endhighlight %}
-
 {% endtabs %}
 
 ## Model and response details events
@@ -108,7 +104,6 @@ Use these events with the [model selector and response details](https://help.syn
 The following code keeps the old model when the new one is not available, and reads the metrics of a response.
 
 {% tabs %}
-
 {% highlight C# %}
 
 chat.ModelChanging += (s, e) =>
@@ -129,7 +124,6 @@ chat.ResponseDetailsOpened += (s, e) =>
 };
 
 {% endhighlight %}
-
 {% endtabs %}
 
 ## Generative UI events
@@ -144,7 +138,6 @@ Use these events with [generative UI](https://help.syncfusion.com/winui/ai-assis
 The following code sets the line that the thread records for a button action.
 
 {% tabs %}
-
 {% highlight C# %}
 
 chat.UiActionInvoking += (s, e) =>
@@ -163,7 +156,6 @@ chat.UiActionInvoked += (s, e) =>
 };
 
 {% endhighlight %}
-
 {% endtabs %}
 
 ## Tool call events
@@ -179,7 +171,6 @@ Use these events with [tools call](https://help.syncfusion.com/winui/ai-assistvi
 The following code reports when a tool call waits for approval and when it is answered.
 
 {% tabs %}
-
 {% highlight C# %}
 
 chat.ToolApprovalRequested += (s, e) =>
@@ -193,7 +184,6 @@ chat.ToolApprovalResolved += (s, e) =>
 };
 
 {% endhighlight %}
-
 {% endtabs %}
 
 ## Agent events
@@ -213,7 +203,6 @@ Use these events with [agent modes and agent planning](https://help.syncfusion.c
 The following code reports a mode change, the answer to a plan or an action, and the end of a run.
 
 {% tabs %}
-
 {% highlight C# %}
 
 chat.AgentModeChanging += (s, e) =>
@@ -280,5 +269,4 @@ chat.VoiceStateChanged += (s, e) =>
 };
 
 {% endhighlight %}
-
 {% endtabs %}
