@@ -29,7 +29,7 @@ Generative UI lets the assistant answer with an interactive view, such as a dash
     xmlns:local="using:GettingStarted"
     xmlns:md="using:Syncfusion.UI.Xaml.Markdown"
     xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
-    <Grid x:Name="root" Background="#F3F3F3" RequestedTheme="Light">
+    <Grid>
         <Grid.Resources>
             <DataTemplate x:Key="A2UITemplate">
                 <syncfusion:A2UIContainerView />
@@ -223,12 +223,7 @@ Create an `AssistUIMessage` and call `AppendA2UIBatch` with a JSON batch. A batc
 
 ## Handle actions
 
-A button in a generated view raises an action.
-
-| Event | Use |
-|-------|-----|
-| `UiActionInvoking` | Set `SubmissionSummary`, the line that the thread records, and `SendsToAgent`. |
-| `UiActionInvoked` | Answer after the action ran. |
+A button in a generated view raises an action. To set the line that the thread records or to answer after the action ran, handle the `UiActionInvoking` and `UiActionInvoked` events. See [Events](https://help.syncfusion.com/winui/ai-assistview/events).
 
 To raise an action from your own code, call `TryInvokeUiAction`.
 

@@ -121,60 +121,17 @@ namespace StreamingResponse
 
 Most AI services return the answer in pieces. In the sample, the `Chunks` method stands for such a service. Replace it with the stream of your own service, and return each piece as an `AIResponseChunk` of the kind `Reasoning` or `Text`.
 
-![Streaming response in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_streaming_response.png)
+![Streaming response in WinUI AI AssistView control](aiassistview_images/winui-ai-assistview-streaming-response.webp)
 
 ## Markdown Rendering
 
-The AI AssistView shows the text of a response as Markdown. You set no property for this. Your AI service only has to return the right Markdown, and the control draws it.
+The AI AssistView now comes with built-in Markdown rendering support, enabling AI-generated responses to be automatically displayed with rich formatting, including headings, bold and italic text, lists, tables, links, code blocks, and other Markdown elements. 
+
+This functionality is enabled by default and requires no additional property configuration, ensuring that responses are presented in a structured, readable, and visually appealing format.
 
 ![Markdown response in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_markdown_response.webp)
 
-### Tables
-
-Write a table with pipes. The second row sets the columns.
-
-```
-| Plan  | Price per month | Users |
-|-------|-----------------|-------|
-| Basic | Free            | 1     |
-| Team  | 12 USD          | 10    |
-```
-
-### Code blocks
-
-Write the code in a fenced block, and add the language after the first fence.
-
-````
-```csharp
-var total = items.Sum(i => i.Price);
-```
-````
-
-### Equations
-
-Write an equation in LaTeX. Use `$...$` for an inline equation. Use `$$...$$` on its own lines for a display equation.
-
-```
-The area of a circle is $A = \pi r^2$.
-
-"$$\n\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}\n" +
-"$$" + "$$\nx = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n" + "$$"
-```
-
-### Diagrams
-
-Write a diagram in a fenced code block with the language `mermaid`.
-
-````
-```mermaid
-flowchart TD
-    A[Start] --> B{Condition?}
-    B -->|Yes| C[Operation 1]
-    B -->|No| D[End]
-```
-````
-
-### Ask the AI service for this format
+### Advance Markdown Format
 
 Add an instruction to the system prompt so that the service returns equations and diagrams in this format.
 

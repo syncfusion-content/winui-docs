@@ -332,9 +332,9 @@ To show files in a message from code, create a `ChatAttachment` for each file an
 | `ShowAttachmentButton` | Shows or hides the attach button. |
 | `MaxAttachmentCount` | Sets the number of files the user can attach to one message. |
 | `MaxAttachmentSize` | Sets the largest file size, in bytes. |
-| `AttachmentButtonClicked` | Raised when the user selects the attach button. Set `Handled` to `True` to use your own file picker. |
-| `FilesSelected` | Raised after the user picks files in the built-in file picker. `FilePaths` holds the paths. |
 | `SetAttachmentState` | Reports the upload state of an attachment: `Uploading`, `Uploaded` or `Failed`. |
+
+To use your own file picker or to read the selected files, handle the `AttachmentButtonClicked` and `FilesSelected` events. See [Events](https://help.syncfusion.com/winui/ai-assistview/events).
 
 The following sample shows a message with two attachments. It does not connect to an AI service. Replace the scripted reply with a call to your own service.
 
