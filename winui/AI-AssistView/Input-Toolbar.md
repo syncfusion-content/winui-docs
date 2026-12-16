@@ -168,3 +168,32 @@ This feature supports customizing the header section of the input area using a f
 {% endtabs %}
 
 ![Input toolbar header template in WinUI AI AssistView control](aiassistview_images/winui-aiassistview-input-header-template.webp)
+
+## Footer toolbar position
+
+The footer toolbar holds the controls below the input box, such as the attach button, the agent selector and the model selector. The `FooterToolbarPosition` property sets where the toolbar appears.
+
+| Value | Behavior |
+|-------|----------|
+| `Bottom` | Shows the footer toolbar below the input box. This is the default. |
+| `Inline` | Shows the footer toolbar in the same row as the input box. |
+
+{% tabs %}
+
+{% highlight xaml tabtitle="MainWindow.xaml" %}
+
+<Window
+    x:Class="FooterToolbar.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
+    <Grid>
+        <syncfusion:SfAIAssistView x:Name="chat" FooterToolbarPosition="Inline" />
+    </Grid>
+</Window>
+
+{% endhighlight %}
+
+{% endtabs %}
+
+![Footer toolbar position in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_footer_toolbar_position.png)

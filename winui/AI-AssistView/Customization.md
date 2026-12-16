@@ -320,3 +320,345 @@ When set, the placeholder text is displayed until the user enters content in the
 {% endtabs %}
 
 ![InputPlaceHolderText feature in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_inputplaceholdertext.png)
+
+## FileAttachment
+
+Set the `ShowAttachmentButton` property of [SfAIAssistView](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Chat.SfAIAssistView.html) to `True` to show the attach button in the input area. The user selects one or more files, and the control shows them above the input box until the user sends the message.
+
+To show files in a message from code, create a `ChatAttachment` for each file and add them to the `Attachments` property of a `TextMessage`.
+
+| Member | Description |
+|--------|-------------|
+| `ShowAttachmentButton` | Shows or hides the attach button. |
+| `MaxAttachmentCount` | Sets the number of files the user can attach to one message. |
+| `MaxAttachmentSize` | Sets the largest file size, in bytes. |
+| `SetAttachmentState` | Reports the upload state of an attachment: `Uploading`, `Uploaded` or `Failed`. |
+
+To use your own file picker or to read the selected files, handle the `AttachmentButtonClicked` and `FilesSelected` events. See [Events](https://help.syncfusion.com/winui/ai-assistview/events).
+
+The following sample shows a message with two attachments. It does not connect to an AI service. Replace the scripted reply with a call to your own service.
+
+{% tabs %}
+
+{% highlight xaml tabtitle="MainWindow.xaml" %}
+
+<Window
+    x:Class="FileAttachment.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
+    <Grid>
+        <syncfusion:SfAIAssistView
+            x:Name="chat"
+            ShowAttachmentButton="True"
+            MaxAttachmentCount="5"
+            AttachmentButtonClicked="Chat_AttachmentButtonClicked"
+            FilesSelected="Chat_FilesSelected"
+            PromptRequest="Chat_PromptRequest" />
+    </Grid>
+</Window>
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="MainWindow.xaml.cs" %}
+
+using Microsoft.UI.Xaml;
+using Syncfusion.UI.Xaml.Chat;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Threading.Tasks;
+
+namespace FileAttachment
+{
+    public sealed partial class MainWindow : Window
+    {
+        private readonly ObservableCollection<object> messages = new ObservableCollection<object>();
+
+        public MainWindow()
+        {
+            this.InitializeComponent();
+            // Create two sample files so that the attachments show a name, a type and a size.
+            // In your app, use the paths of real files.
+            var report = CreateSampleFile("Q3-sales-report.pdf", 842);
+            var chart = CreateSampleFile("revenue-chart.png", 215);
+            // Add a request that already carries two attachments.
+            var request = Ask("Please summarize the attached report and explain the revenue chart.", 3);
+            request.Attachments = new List<ChatAttachment>
+            {
+                new ChatAttachment(report),
+                new ChatAttachment(chart)
+            };
+            messages.Add(request);
+            messages.Add(Answer(
+                "I read both files.\n\n" +
+                "**Q3-sales-report.pdf**\n" +
+                "- Revenue grew 12% over Q2.\n" +
+                "- The EMEA region led the growth.\n" +
+                "- Support costs stayed flat.\n\n" +
+                "**revenue-chart.png**\n" +
+                "The chart shows a steady climb from July to September, " +
+                "with the sharpest rise in August.", 2));
+            // Configure the AI AssistView.
+            chat.Messages = messages;
+            // The largest file the user can attach, in bytes (10 MB).
+            chat.MaxAttachmentSize = 10 * 1024 * 1024;
+        }
+
+        // Set Handled to True to replace the built-in file picker with your own.
+        private void Chat_AttachmentButtonClicked(object sender, AttachmentButtonClickedEventArgs e)
+        {
+            e.Handled = false;
+        }
+
+        // Raised after the user picks files in the built-in file picker.
+        private void Chat_FilesSelected(object sender, FilesSelectedEventArgs e)
+        {
+            foreach (string path in e.FilePaths)
+            {
+                System.Diagnostics.Debug.WriteLine("Selected: " + path);
+            }
+        }
+
+        private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
+        {
+            e.Handled = true;
+            if (e.InputMessage is not TextMessage message)
+                return;
+            // Add the request together with its attachments.
+            if (!messages.Contains(message))
+                messages.Add(message);
+            // Simulate an AI response.
+            chat.ShowTypingIndicator = true;
+            await Task.Delay(400);
+            // Replace this scripted reply with a call to your AI service.
+            messages.Add(Answer(
+                "This sample uses scripted answers. " +
+                "Connect your AI service to read the attached files."));
+        }
+
+        private static string CreateSampleFile(string name, int sizeInKb)
+        {
+            string folder = Path.Combine(Path.GetTempPath(), "AssistViewSampleFiles");
+            Directory.CreateDirectory(folder);
+            string path = Path.Combine(folder, name);
+            if (!File.Exists(path))
+                File.WriteAllBytes(path, new byte[sizeInKb * 1024]);
+            return path;
+        }
+
+        private TextMessage Ask(string text, int minutesAgo = 0)
+        {
+            return new TextMessage
+            {
+                DateTime = DateTime.Now.AddMinutes(-minutesAgo),
+                Text = text
+            };
+        }
+
+        private TextMessage Answer(string text, int minutesAgo = 0)
+        {
+            return new TextMessage
+            {
+                DateTime = DateTime.Now.AddMinutes(-minutesAgo),
+                Text = text
+            };
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% endtabs %}
+
+![FileAttachment feature in WinUI AI AssistView control](aiassistview_images/winui-aiassistview-file-attachment.webp)
+
+## Disclaimer text
+
+Set `ShowDisclaimer` to `True` to show a short notice below the input box. Use `DisclaimerText` to set the text. The notice is hidden by default.
+
+{% tabs %}
+
+{% highlight xaml tabtitle="MainWindow.xaml" %}
+
+<Window
+    x:Class="DisclaimerText.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
+    <Grid>
+        <syncfusion:SfAIAssistView
+            x:Name="chat"
+            ShowDisclaimer="True"
+            DisclaimerText="AI-generated content may be incorrect. Check important information before you act on it."
+            PromptRequest="Chat_PromptRequest" />
+    </Grid>
+</Window>
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="MainWindow.xaml.cs" %}
+
+using Microsoft.UI.Xaml;
+using Syncfusion.UI.Xaml.Chat;
+using System;
+using System.Collections.ObjectModel;
+using System.Threading.Tasks;
+
+namespace DisclaimerText
+{
+    public sealed partial class MainWindow : Window
+    {
+        private readonly ObservableCollection<object> messages = new ObservableCollection<object>();
+
+        public MainWindow()
+        {
+            this.InitializeComponent();
+            // Add sample conversation messages.
+            messages.Add(Ask("Can I rely on this answer for a legal decision?", 2));
+            messages.Add(Answer(
+                "I can explain general ideas, but I am not a lawyer. " +
+                "For a legal decision, please check with a qualified professional.", 1));
+            // Configure the AI AssistView.
+            chat.Messages = messages;
+        }
+
+        private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
+        {
+            e.Handled = true;
+            if (e.InputMessage is not ITextMessage message || string.IsNullOrWhiteSpace(message.Text))
+                return;
+            // Add the user message.
+            messages.Add(Ask(message.Text));
+            // Simulate an AI response.
+            chat.ShowTypingIndicator = true;
+            await Task.Delay(400);
+            chat.ShowTypingIndicator = false;
+            // Replace this scripted reply with a call to your AI service.
+            messages.Add(Answer(
+                "This sample uses scripted answers. " +
+                "Connect your AI service to generate responses."));
+        }
+
+        private TextMessage Ask(string text, int minutesAgo = 0)
+        {
+            return new TextMessage
+            {
+                DateTime = DateTime.Now.AddMinutes(-minutesAgo),
+                Text = text
+            };
+        }
+
+        private TextMessage Answer(string text, int minutesAgo = 0)
+        {
+            return new TextMessage
+            {
+                DateTime = DateTime.Now.AddMinutes(-minutesAgo),
+                Text = text
+            };
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% endtabs %}
+
+![Disclaimer text in WinUI AI AssistView control](aiassistview_images/winui-aiassistview-disclaimer-text.webp)
+
+## Edit request
+
+The user can edit a request that was already sent. When the user points to a request, an edit button appears below it. Selecting the button turns the request into a text box. The user changes the text and sends it, or cancels with the Esc key.
+
+When the user sends the edited text:
+
+1. The control keeps the earlier text as a version of the request. The user can move between versions, and each version keeps its own reply.
+2. The control raises the `PromptRequest` event with the edited request.
+3. The reply that you add to `Messages` appears directly below the edited request.
+
+Edit request is on by default, and no property is needed. Do not add the request to `Messages` in the `PromptRequest` handler. The control already holds it, and the control removes a duplicate copy of the request.
+
+{% tabs %}
+
+{% highlight xaml tabtitle="MainWindow.xaml" %}
+
+<Window
+    x:Class="EditRequest.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat">
+    <Grid>
+        <syncfusion:SfAIAssistView
+            x:Name="chat"
+            PromptRequest="Chat_PromptRequest" />
+    </Grid>
+</Window>
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="MainWindow.xaml.cs" %}
+
+using Microsoft.UI.Xaml;
+using Syncfusion.UI.Xaml.Chat;
+using System;
+using System.Collections.ObjectModel;
+using System.Threading.Tasks;
+
+namespace EditRequest
+{
+    public sealed partial class MainWindow : Window
+    {
+        private readonly ObservableCollection<object> messages = new ObservableCollection<object>();
+
+        public MainWindow()
+        {
+            this.InitializeComponent();
+            // Add sample conversation messages.
+            messages.Add(Ask("Suggest a name for a note-taking app.", 2));
+            messages.Add(Answer("How about **JotBox**?", 1));
+            // Configure the AI AssistView.
+            chat.Messages = messages;
+        }
+
+        // Raised for a new request and for an edited request.
+        // Do not add the request to Messages. The control already holds it.
+        private async void Chat_PromptRequest(object sender, PromptRequestEventArgs e)
+        {
+            if (e.InputMessage is not ITextMessage message || string.IsNullOrWhiteSpace(message.Text))
+                return;
+            // Simulate an AI response.
+            await Task.Delay(400);
+            chat.ShowTypingIndicator = false;
+            // Replace this scripted reply with a call to your AI service.
+            // For an edited request, the control places the reply directly below the request.
+            messages.Add(Answer(
+                "You asked: \"" + message.Text + "\". " +
+                "This sample uses scripted answers."));
+        }
+
+        private TextMessage Ask(string text, int minutesAgo = 0)
+        {
+            return new TextMessage
+            {
+                DateTime = DateTime.Now.AddMinutes(-minutesAgo),
+                Text = text
+            };
+        }
+
+        private TextMessage Answer(string text, int minutesAgo = 0)
+        {
+            return new TextMessage
+            {
+                DateTime = DateTime.Now.AddMinutes(-minutesAgo),
+                Text = text
+            };
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% endtabs %}
+
+![Edit Request in WinUI AI AssistView control](aiassistview_images/winui_aiassistview_edit_request.png)
