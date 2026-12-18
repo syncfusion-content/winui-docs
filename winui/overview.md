@@ -7,7 +7,7 @@ control: Overview
 documentation: ug
 ---
 
-> Beginning with the 2027 Volume 1 release, the WinUI Library will no longer support .NET 8 and .NET 9. To continue receiving updates and support, we recommend upgrading to .NET 10 or later.
+> Beginning with the 2027 Volume 1 release, our WinUI controls will no longer support .NET 8 and .NET 9. To continue receiving updates and support, we recommend upgrading to .NET 10 or later.
 
 # Overview of Syncfusion<sup>®</sup> WinUI Controls
 
