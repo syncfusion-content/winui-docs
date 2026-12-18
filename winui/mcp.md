@@ -26,7 +26,7 @@ These tools speed up development and reinforce best practices for Syncfusion com
 Before beginning, ensure the following prerequisites are met:
 
 - Microsoft [.NET SDK 8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) or later
-- A **compatible MCP client** (VS Code, Syncfusion<sup style="font-size:70%">&reg;</sup> Code Studio, Cursor, JetBrains, etc.)
+- A **compatible MCP client** (VS Code, Syncfusion<sup style="font-size:70%">&reg;</sup> BoldCreate, Cursor, JetBrains, etc.)
 - An active [Syncfusion<sup style="font-size:70%">&reg;</sup> API key](https://www.syncfusion.com/Account/Login?ReturnUrl=%2faccount%2fapi-key)
 - A **WinUI application** (existing or new); see [WinUI application that includes Syncfusion WinUI](https://help.syncfusion.com/winui/overview)
 - An active Syncfusion<sup style="font-size:70%">&reg;</sup> license (any of the following):
@@ -74,7 +74,7 @@ Create a configuration file in your project folder to install the server for you
 
 
 {% endhighlight %}
-{% highlight bash tabtitle="Code Studio" %}
+{% highlight bash tabtitle="BoldCreate" %}
 
 // Create a `.boldcreate/mcp.json` file in your workspace:
 
