@@ -36,12 +36,12 @@ The Syncfusion<sup>&reg;</sup> WinUI Controls are the suite, ever needed to crea
 			GRID<br/>
 		</td>
 		<td>
-			<a href="https://help.syncfusion.com/winui/datagrid/getting-started" aria-label="DataGrid getting started">DataGrid </a><br/>
+			<a href="https://help.syncfusion.com/grid-sdk/winui/data-grid/getting-started" aria-label="DataGrid getting started">DataGrid </a><br/>
 		</td>
 	</tr>
 	<tr>
 		<td>
-			<a href="https://help.syncfusion.com/winui/treegrid/getting-started" aria-label="Tree Grid getting started">Tree Grid</a><br/>
+			<a href="https://help.syncfusion.com/grid-sdk/winui/tree-grid/getting-started" aria-label="Tree Grid getting started">Tree Grid</a><br/>
 		</td>
 	</tr>
 	<tr>
