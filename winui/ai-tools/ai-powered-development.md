@@ -69,9 +69,9 @@ I need a Syncfusion WinUI DataGrid component with the following specifications:
 - Implement row virtualization for performance
 - Target: WinUI with .NET Framework 4.7+
 - Implementation language: C# with XAML
-- Dependencies: Identify and use the correct from https://help.syncfusion.com/winui/datagrid/getting-started
+- Dependencies: Identify and use the correct from https://help.syncfusion.com/grid-sdk/winui/data-grid/getting-started
 
-Reference: https://help.syncfusion.com/winui/datagrid/getting-started
+Reference: https://help.syncfusion.com/grid-sdk/winui/data-grid/getting-started
 ```
 
 ### IDE-Based AI
