@@ -56,7 +56,7 @@ Add the hosted Streamable HTTP endpoint to the MCP client configuration. The tab
 // Create a `.vscode/mcp.json` file in your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-winui-mcp": {
       "type": "http",
       "url": "https://mcp.syncfusion.com/mcp"
@@ -70,7 +70,7 @@ Add the hosted Streamable HTTP endpoint to the MCP client configuration. The tab
 // For BoldCreate desktop application create a `.boldcreate/mcp.json` file in the root of your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-winui-mcp": {
       "type": "http",
       "url": "https://mcp.syncfusion.com/mcp"
@@ -141,7 +141,7 @@ Create a configuration file in your project folder to install the server for you
 // Create a `.vscode/mcp.json` file in your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-winui-mcp": {
       "type": "stdio",
       "command": "dnx",
@@ -162,7 +162,7 @@ Create a configuration file in your project folder to install the server for you
 // For BoldCreate desktop application create a `.boldcreate/mcp.json` file in the root of your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-winui-mcp": {
       "type": "stdio",
       "command": "dnx",
@@ -239,7 +239,7 @@ You can install the Syncfusion WinUI MCP server as a local tool without a global
 
     ````json
     {
-      "servers": {
+      "mcpServers": {
         "sf-winui-mcp": {
           "type": "stdio",
           "command": "dotnet",
