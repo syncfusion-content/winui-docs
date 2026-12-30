@@ -65,9 +65,9 @@ dockingManager.Panes.Add(documentPane2);
 The DockingManager allows the document area to be split into multiple tab groups. This enables users to view and edit multiple documents side by side or stacked vertically.
 
 To create document tab groups:
-1. Add a `DocumentSplitContainer` to the `DocumentGroups` collection of `SfDockingManager`.
-2. Set the `Orientation` property of `DocumentSplitContainer` to `Horizontal` or `Vertical`.
-3. Add `DocumentTabGroup` instances to the `Items` collection of `DocumentSplitContainer`.
+1. Add a [DocumentSplitContainer](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Docking.DocumentSplitContainer.html) to the [DocumentGroups](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Docking.SfDockingManager.html#Syncfusion_UI_Xaml_Docking_SfDockingManager_DocumentGroups) collection of `SfDockingManager`.
+2. Set the [Orientation](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Docking.DocumentSplitContainer.html#Syncfusion_UI_Xaml_Docking_DocumentSplitContainer_Orientation) property of `DocumentSplitContainer` to `Horizontal` or `Vertical`.
+3. Add [DocumentTabGroup](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Docking.DocumentTabGroup.html) instances to the `Items` collection of `DocumentSplitContainer`.
 4. Add document `DockPane` elements to the `Items` collection of each `DocumentTabGroup`.
 
 The `Orientation` property controls how the tab groups are arranged:
@@ -207,6 +207,34 @@ At runtime, users can manage document tab groups interactively:
 * **Context menu**: Right-click a document tab header and select **New Horizontal Tab Group** or **New Vertical Tab Group** to move that tab into a new group. Select **Move to Next Tab Group** or **Move to Previous Tab Group** to move the tab between existing groups.
 
 ![Document Tabgroup](Images/winui-document-grouping-contextmenu.png)
+
+### Programmatically Split and Merge Document Tabs
+
+The SfDockingManager control provides the [SplitDocumentPane](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Docking.SfDockingManager.html#Syncfusion_UI_Xaml_Docking_SfDockingManager_SplitDocumentPane_Syncfusion_UI_Xaml_Docking_DockPane_Syncfusion_UI_Xaml_Docking_DockPane_Syncfusion_UI_Xaml_Docking_Dock_) and [MergeDocumentPane](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Docking.SfDockingManager.html#Syncfusion_UI_Xaml_Docking_SfDockingManager_MergeDocumentPane_Syncfusion_UI_Xaml_Docking_DockPane_Syncfusion_UI_Xaml_Docking_DockPane_) methods to programmatically organize document tabs into groups at runtime.
+
+**Split Document Tabs**
+
+The `SplitDocumentPane(DockPane pane, DockPane relativeTo, Dock side)` method allows you to move a document tab from an existing `DocumentTabGroup` into a new tab group. The new group is created on the specified side of the group containing the reference pane.
+
+The following example moves the **App.xaml** document tab into a new group positioned to the right of the group containing **MainWindow.xaml**.
+
+{% highlight c# %}
+
+dockingManager.SplitDocumentPane(appPane, mainWindowPane, Dock.Right);
+
+{% endhighlight %}
+
+**Merge Document Tabs**
+
+The `MergeDocumentPane(DockPane newPane, DockPane targetPane)` method allows you to add a document tab to an existing `DocumentTabGroup`. The new pane is inserted into the same group as the specified target pane.
+
+The following example adds the **App.xaml** document tab to the group containing **MainWindow.xaml**.
+
+{% highlight c# %}
+
+dockingManager.MergeDocumentPane(appPane, mainWindowPane);
+
+{% endhighlight %}
 
 ## Create Tabbed Groups
 
